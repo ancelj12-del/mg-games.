@@ -180,3 +180,13 @@ footer{background:#080d18;color:#f4f7ff}
 .country-entry input{width:100%;min-width:0;background:#0b1729;border:1px solid #3d5475;color:#fff;border-radius:12px;padding:15px;font:inherit}
 .country-entry button{white-space:nowrap}
 @media(max-width:560px){.country-crests{gap:9px;margin:18px auto 22px}.country-crest-tile{min-height:105px;padding:10px;border-radius:13px}.country-crest{height:76px}.country-entry{grid-template-columns:1fr}.country-entry label{grid-column:auto}.country-entry button{width:100%}}
+
+
+/* Once jugadores: 11 escudos visibles en el reto de país */
+.country-crests.country-lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:680px}
+.country-lineup .country-crest-tile{min-height:118px}
+.country-lineup .country-crest-tile:nth-child(1){grid-column:2 / span 2}
+.country-lineup .country-crest-tile:nth-child(9){grid-column:2}
+.country-lineup .country-crest-tile:nth-child(10){grid-column:3}
+.country-lineup .country-crest-tile:nth-child(11){grid-column:4}
+@media(max-width:560px){.country-crests.country-lineup{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.country-lineup .country-crest-tile{min-height:78px;padding:6px}.country-lineup .country-crest{height:60px}}
