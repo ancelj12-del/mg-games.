@@ -200,3 +200,15 @@ footer{background:#080d18;color:#f4f7ff}
 .country-player .country-crest{width:100%;height:100%;object-fit:contain;filter:none}
 .country-player .country-crest-fallback{display:grid;place-items:center;width:100%;height:100%;padding:2px;font-size:9px;line-height:1.05;font-weight:1000;text-align:center;overflow-wrap:anywhere;color:#14251d}.country-player .country-crest-fallback{border-radius:50%}
 @media(max-width:650px){.country-pitch{min-height:350px;padding:20px 8px}.country-formation{min-height:300px;gap:12px}.country-player{width:43px;height:43px;flex-basis:43px;padding:5px;border-width:2px}.country-player .country-crest-fallback{font-size:7px;padding:1px}}
+
+
+/* Revelación de la alineación del Mundial */
+.country-reveal{margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(4,18,13,.72);text-align:left}
+.country-reveal h3{margin:0 0 4px;text-align:center;font-size:1rem;letter-spacing:.08em;color:#9ff0b4}
+.country-reveal>p{margin:0 0 13px;text-align:center;opacity:.8;font-size:.9rem}
+.country-reveal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.country-reveal-player{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 9px;border-radius:9px;background:rgba(255,255,255,.08)}
+.country-reveal-number{flex:0 0 20px;color:#9ff0b4;font-size:.78rem;font-weight:800}
+.country-reveal-name{min-width:0;flex:1;font-weight:800;font-size:.88rem;overflow-wrap:anywhere}
+.country-reveal-club{max-width:45%;font-size:.72rem;opacity:.75;text-align:right;overflow-wrap:anywhere}
+@media(max-width:520px){.country-reveal-grid{grid-template-columns:1fr}.country-reveal-player{padding:7px 8px}.country-reveal-club{max-width:42%}}
