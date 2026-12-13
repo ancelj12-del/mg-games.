@@ -144,14 +144,55 @@ function description(id){return ({trivia:'Responde preguntas de fútbol sobre cl
 function chooseLevel(l,b){level=l;document.querySelectorAll('.level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}
 function begin(){index=0;score=0;wildcards=3;used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='wheel')return wheel();let bank=current==='fifa'?fifaQuestions:current==='marker'?pools[level].concat(markerExtra):pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
 function askQuestions(bank){if(index>=bank.length){award(score*10);open(header('¡RONDA TERMINADA!','Dificultad '+level)+'<div class="box big">🏆<h2>'+score+'/15</h2><p>'+score*10+' puntos</p><button class="primary" onclick="start(current)">Volver a jugar</button></div>');return;}const q=bank[index];window.activeBank=bank;window.activeQuestion=q;open(header('Pregunta '+(index+1)+' de '+bank.length+' · '+level,'Comodines disponibles: '+wildcards)+'<div class="box"><div class="bar"><span>⚽ '+(current==='fifa'?'QUÉ TANTO SABES DE FIFA':current==='marker'?'¿RECUERDAS EL MARCADOR?':'TRIVIA FUTBOLERA')+'</span><span>⭐ '+score+' correctas</span></div><h3 class="question-title">'+q[0]+'</h3><div class="options">'+q[1].map((o,i)=>'<button class="option" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="wildcards"><button onclick="wild(\'pista\')">💡 Pista</button><button onclick="wild(\'50/50\')">✂️ 50/50</button><button onclick="wild(\'imagen\')">🖼️ Imagen extra</button></div><div id="hint" class="hint-panel" aria-live="polite"></div><div id="feedback"></div></div>');}
-function wild(type){if(wildcards<=0||used.includes(type)){document.getElementById('hint').textContent='Este comodín ya se utilizó o no quedan comodines.';return;}used.push(type);wildcards--;const q=window.activeQuestion;const hint=document.getElementById('hint');hint.classList.add('visible');if(type==='pista'){hint.innerHTML='<strong>💡 PISTA</strong><p>'+(q[4]||'Piensa en la temporada, la competición y los protagonistas de aquella época.')+'</p>';}else if(type==='imagen'){const src=q[5]||'https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg';hint.innerHTML='<strong>🖼️ IMAGEN EXTRA</strong><img class="wild-image" src="'+src+'" alt="Imagen de apoyo" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg\'"><p>Observa la imagen como apoyo para resolver la pregunta.</p>';}else{hint.innerHTML='<strong>✂️ 50/50</strong><p>Se eliminaron dos opciones incorrectas.</p>';const wrong=[...document.querySelectorAll('.option')].map((b,i)=>i).filter(i=>i!==q[2]).sort(()=>Math.random()-.5).slice(0,2);wrong.forEach(i=>{const b=document.querySelectorAll('.option')[i];b.disabled=true;b.classList.add('eliminated');});}document.querySelector('.bar').lastElementChild.textContent='🃏 '+wildcards+' comodines';}
+function wild(type){
+ if(wildcards<=0||used.includes(type)){const h=$('hint');if(h)h.textContent='Este comodín ya se utilizó o no quedan comodines.';return;}
+ used.push(type);wildcards--;
+ const q=window.activeQuestion,hint=$('hint');hint.classList.add('visible');
+ if(type==='pista'){
+   const clue=q[4]||q[3]||'Fíjate en los equipos, protagonistas y competición que aparecen en la pregunta.';
+   hint.innerHTML='<strong>💡 PISTA</strong><p>'+clue+'</p>';
+ }else if(type==='imagen'){
+   let subject='';
+   const textToScan=[q[0],...(q[1]||[])].join(' ');
+   const foundPlayer=players.find(p=>textToScan.toLowerCase().includes(p.name.toLowerCase()));
+   if(foundPlayer) subject=foundPlayer.name;
+   if(!subject){
+     const club=Object.keys(clubIds).sort((a,b)=>b.length-a.length).find(c=>textToScan.toLowerCase().includes(c.toLowerCase()));
+     if(club){hint.innerHTML='<strong>🖼️ IMAGEN EXTRA</strong><div class="wild-club-image">'+clubBadge(club)+'<b>'+club+'</b></div><p>Escudo del club relacionado con la pregunta.</p>';}
+     else subject=(q[1]||[]).find(x=>/mundial|champions|euro|copa|liga|estadio/i.test(x))||'fútbol '+q[0];
+   }
+   if(!hint.innerHTML.includes('wild-club-image')){
+     const src=foundPlayer&&foundPlayer.image?img(foundPlayer.image):'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(subject.replace(/[^a-zA-Z0-9 ]/g,'')+'.jpg');
+     hint.innerHTML='<strong>🖼️ IMAGEN EXTRA</strong><img class="wild-image" src="'+src+'" alt="'+subject+'" onerror="this.onerror=null;this.src=\'https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg\'"><p>Imagen de referencia: '+subject+'.</p>';
+   }
+ }else{
+   hint.innerHTML='<strong>✂️ 50/50</strong><p>Se eliminaron dos opciones incorrectas.</p>';
+   const wrong=[...document.querySelectorAll('.option')].map((b,i)=>i).filter(i=>i!==q[2]).sort(()=>Math.random()-.5).slice(0,2);
+   wrong.forEach(i=>{const b=document.querySelectorAll('.option')[i];b.disabled=true;b.classList.add('eliminated');});
+ }
+ const bar=document.querySelector('.bar');if(bar)bar.lastElementChild.textContent='🃏 '+wildcards+' comodines';
+}
 function answerQ(i){const q=window.activeQuestion;const buttons=[...document.querySelectorAll('.option')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct-answer');else if(j===i)b.classList.add('wrong-answer');});if(i===q[2]){score++;playGameSound('correct');document.getElementById('feedback').innerHTML='<p class="feedback success-feedback">¡CORRECTO! +1</p>';}else{playGameSound('wrong');document.getElementById('feedback').innerHTML='<p class="feedback error-feedback">INCORRECTO. La respuesta correcta era: '+q[1][q[2]]+'</p>';}document.getElementById('feedback').innerHTML+='<p class="explanation">'+q[3]+'</p><button class="primary" onclick="index++;askQuestions(window.activeBank)">SIGUIENTE →</button>';}
 function playGameSound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=window.mgAudio||(window.mgAudio=new C());if(ctx.state==='suspended')ctx.resume();const now=ctx.currentTime;const notes=kind==='correct'?[660,880]:kind==='wrong'?[220,165]:[520];notes.forEach((hz,i)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type=kind==='wrong'?'triangle':'sine';osc.frequency.setValueAtTime(hz,now+i*.11);gain.gain.setValueAtTime(.0001,now+i*.11);gain.gain.exponentialRampToValueAtTime(kind==='click'?.045:.075,now+i*.11+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.11);osc.stop(now+i*.11+.18);});}catch(e){}}
 document.addEventListener('click',function(e){const b=e.target.closest('button,.card');if(b&&!b.disabled)playGameSound('click');},{passive:true});
-function clubs(){if(usedClubPlayers.length>=players.length)usedClubPlayers=[];const available=players.filter(p=>!usedClubPlayers.includes(p.name));const p=available[Math.floor(Math.random()*available.length)];usedClubPlayers.push(p.name);const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · No se repiten jugadores hasta completar la lista.')+'<div class="box"><div class="club-logos">'+p.clubs.map(c=>'<div class="club-logo-item">'+clubBadge(c)+'<span>'+c+'</span></div>').join('')+'</div><div class="options">'+opts.map(n=>'<button class="option" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');}
+function clubs(){
+ if(usedClubPlayers.length>=players.length)usedClubPlayers=[];
+ const available=players.filter(p=>!usedClubPlayers.includes(p.name));
+ const p=available[Math.floor(Math.random()*available.length)];usedClubPlayers.push(p.name);
+ const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
+ open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · Descubre al jugador siguiendo su trayectoria.')+'<div class="box"><div class="club-logos club-timeline">'+trail+'</div><div class="options">'+opts.map(n=>'<button class="option" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
+}
 function clubAnswer(n,c,photo){if(n===c){award(15);playGameSound('correct');}else playGameSound('wrong');$('feedback').textContent=n===c?'¡Correcto! +15 puntos':'La respuesta era '+c;$('reveal').innerHTML='<img class="answer-image" src="'+img(photo)+'" alt="'+c+'"><button class="primary" onclick="clubs()">Otro jugador</button>';}
-function guess(){let p=players[Math.floor(Math.random()*players.length)],i=0,clues=level==='dificil'?(p.hardClues||p.clues):p.clues;window.guessData={p,i,clues};open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Usa pistas progresivas para descubrir al futbolista.')+'<div class="box"><p id="clue">'+clues[0]+'</p><button class="secondary" onclick="nextHint()">Siguiente pista</button><div class="options">'+[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5).map(n=>'<button class="option" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');}
-function nextHint(){let s=window.guessData;s.i=Math.min(s.i,s.clues.length-1);if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];}
+function guess(){
+ let p=players[Math.floor(Math.random()*players.length)],i=0;
+ let clues=(level==='dificil'&&p.hardClues)?p.hardClues.slice():p.clues.slice().reverse();
+ if(clues.length<3)clues=[...clues,'Ha defendido los colores de '+p.clubs.join(', ')+'.'];
+ window.guessData={p,i,clues};
+ const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Las pistas empiezan por su trayectoria, no solo su nacionalidad.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="options">'+opts.map(n=>'<button class="option" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
+}
+function nextHint(){let s=window.guessData;if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];const p=document.querySelector('.clue-progress');if(p)p.textContent='Pista '+(s.i+1)+' de '+s.clues.length;}
 function guessAnswer(n){let p=window.guessData.p;if(n===p.name){award(20);playGameSound('correct');}else playGameSound('wrong');$('feedback').textContent=n===p.name?'¡Lo adivinaste! +20 puntos':'Era '+p.name;$('reveal').innerHTML='<img class="answer-image" src="'+img(p.image)+'" alt="'+p.name+'"><button class="primary" onclick="guess()">Siguiente jugador</button>';}
 const grids=[
  {top:['Barcelona','Manchester City','Real Madrid'],left:['Paris Saint-Germain','Liverpool','Juventus'],answers:[['Messi'],['Dani Alves'],['Neymar'],['Xavi'],['Thierry Henry'],['Cristiano Ronaldo'],['Neymar'],['Dani Alves'],['Cristiano Ronaldo']]},
