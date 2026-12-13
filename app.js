@@ -512,3 +512,67 @@ function countryBadge(player){
  function countryLineup(players){
   return ['GK','DEF','MID','FWD'].map(pos=>players.filter(player=>player.pos===pos));
  };
+
+/* Juego: adivina el país usando los escudos de los clubes del once inicial */
+let activeCountryRound=null, countryRoundQueue=[], countryRoundIndex=0, countryAnswered=false;
+function countryKey(value){
+ return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function countryBadge(player){
+ const safe=String(player.club||'Club').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const src=String(player.crest||'');
+ return '<img class="country-crest" src="'+src+'" alt="Escudo de '+safe+'" title="'+safe+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;country-crest-fallback&quot; title=&quot;'+safe+'&quot;>⚽</span>\'">';
+}
+function countryLineup(players){
+ return ['GK','DEF','MID','FWD'].map(pos=>players.filter(player=>player.pos===pos));
+}
+function countryGame(){
+ countryRoundQueue=countryRounds.filter(round=>round.level===level).sort(()=>Math.random()-.5);
+ countryRoundIndex=0;
+ if(!countryRoundQueue.length){
+  open(header('Sin retos disponibles','No hay equipos registrados para esta dificultad.')+'<button class="primary" onclick="start(\'country\')">Volver</button>');
+  return;
+ }
+ renderCountryRound();
+}
+function renderCountryRound(){
+ activeCountryRound=countryRoundQueue[countryRoundIndex];
+ countryAnswered=false;
+ const groups=countryLineup(activeCountryRound.players);
+ const formation=groups.map((group,i)=>{
+  if(!group.length)return '';
+  return '<div class="country-formation-line country-line-'+i+'">'+group.map(player=>'<div class="country-player" title="Escudo del club"><img class="country-crest" src="'+String(player.crest||'')+'" alt="Escudo de '+String(player.club||'club').replace(/"/g,'&quot;')+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;country-crest-fallback&quot;>⚽</span>\'"></div>').join('')+'</div>';
+ }).join('');
+ open(header('🗺️ Adivina el país por sus clubes','Dificultad '+level+' · Reto '+(countryRoundIndex+1)+' de '+countryRoundQueue.length)+
+ '<div class="country-box"><div class="country-pitch"><div class="country-formation">'+formation+'</div></div>'+
+ '<p class="muted" style="text-align:center">Observa los <b>11 escudos</b> de los clubes del once inicial y descubre qué país representan.</p>'+
+ '<div class="country-entry"><label for="countryAnswer">¿De qué país es esta selección?</label><input id="countryAnswer" type="text" autocomplete="off" placeholder="Escribe el país..." onkeydown="if(event.key===\'Enter\')checkCountryAnswer()"><button class="primary" id="countryCheck" onclick="checkCountryAnswer()">COMPROBAR</button></div>'+
+ '<div id="countryFeedback" aria-live="polite"></div></div>');
+}
+function checkCountryAnswer(){
+ if(countryAnswered)return;
+ const input=$('countryAnswer'),feedback=$('countryFeedback');
+ if(!input||!input.value.trim()){if(input)input.focus();return;}
+ const answer=countryKey(input.value);
+ const aliases=countryAliases;
+ const expected=countryKey(activeCountryRound.country);
+ const aliasValue=aliases[answer]||input.value;
+ const correct=countryKey(aliasValue)===expected;
+ countryAnswered=true;
+ input.disabled=true;
+ $('countryCheck').disabled=true;
+ feedback.innerHTML=correct
+  ? '<div class="country-reveal" style="border-color:#31c66b;background:rgba(24,125,62,.22)"><h3 style="color:#7dffad">✓ ¡CORRECTO!</h3><p>La selección era '+activeCountryRound.country+'. +10 puntos</p></div>'
+  : '<div class="country-reveal" style="border-color:#e34b58;background:rgba(145,27,38,.22)"><h3 style="color:#ff8790">✕ INCORRECTO</h3><p>La respuesta era '+activeCountryRound.country+'.</p></div>';
+ if(correct)award(10);
+ feedback.innerHTML+='<div class="country-reveal"><h3>ONCE INICIAL</h3><p>Los 11 futbolistas y sus clubes</p><div class="country-reveal-grid">'+activeCountryRound.players.map((p,i)=>'<div class="country-reveal-player"><span class="country-reveal-number">'+(i+1)+'</span><span class="country-reveal-name">'+p.name+'</span><span class="country-reveal-club">'+p.club+'</span></div>').join('')+'</div></div>'+
+ '<button class="primary" onclick="nextCountryRound()">'+(countryRoundIndex+1<countryRoundQueue.length?'SIGUIENTE RETO →':'TERMINAR RONDA')+'</button>';
+}
+function nextCountryRound(){
+ countryRoundIndex++;
+ if(countryRoundIndex>=countryRoundQueue.length){
+  open(header('🏁 RONDA TERMINADA','Has completado los retos de dificultad '+level+'.')+'<div class="box big"><p>Retos completados: '+countryRoundQueue.length+'</p><button class="primary" onclick="start(\'country\')">JUGAR OTRA RONDA</button><button class="ghost" onclick="closeGame()">SALIR</button></div>');
+  return;
+ }
+ renderCountryRound();
+}
