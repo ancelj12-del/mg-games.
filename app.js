@@ -440,6 +440,37 @@ grids.push(
 ]}
 );
 
+
+grids.push(
+{level:'facil',top:['Barcelona','Real Madrid','Atlético de Madrid'],left:['Chelsea','Arsenal','Liverpool'],answers:[
+ ['Cesc Fàbregas','Pedro'],['Eden Hazard','Thibaut Courtois'],['Fernando Torres'],['Thierry Henry','Cesc Fàbregas'],['Mesut Özil'],['Thomas Partey'],['Luis Suárez','Philippe Coutinho','Javier Mascherano'],['Xabi Alonso','Álvaro Arbeloa'],['Luis Suárez','Fernando Torres']
+]},
+{level:'facil',top:['Inter','Milan','Juventus'],left:['Barcelona','Real Madrid','Paris Saint-Germain'],answers:[
+ ['Samuel Eto’o','Zlatan Ibrahimović','Maxwell'],['Ronaldinho','Zlatan Ibrahimović','Rivaldo'],['Dani Alves','Arthur Melo','Miralem Pjanić'],['Luis Figo','Ronaldo Nazário'],['Kaká','Ronaldo Nazário'],['Zinedine Zidane','Cristiano Ronaldo','Álvaro Morata'],['Thiago Motta','Maxwell','Achraf Hakimi'],['Zlatan Ibrahimović','Ronaldinho'],['Ángel Di María']
+]},
+{level:'facil',top:['Manchester City','Manchester United','Liverpool'],left:['Arsenal','Chelsea','Tottenham'],answers:[
+ ['Samir Nasri','Bacary Sagna','Emmanuel Adebayor'],['Robin van Persie','Alexis Sánchez'],['Alex Oxlade-Chamberlain'],['Kevin De Bruyne','Raheem Sterling'],['Juan Mata','Romelu Lukaku','Nemanja Matić'],['Fernando Torres','Daniel Sturridge'],['Kyle Walker'],['Dimitar Berbatov','Michael Carrick'],['Peter Crouch']
+]},
+{level:'medio',top:['Bayern Múnich','Borussia Dortmund','Bayer Leverkusen'],left:['Manchester United','Arsenal','Chelsea'],answers:[
+ ['Bastian Schweinsteiger','Owen Hargreaves'],['Jadon Sancho'],['Dimitar Berbatov'],['Serge Gnabry'],['Pierre-Emerick Aubameyang'],['Bernd Leno'],['Michael Ballack'],['Christian Pulisic'],['Kai Havertz']
+]},
+{level:'medio',top:['Barcelona','Real Madrid','Atlético de Madrid'],left:['Inter','Milan','Juventus'],answers:[
+ ['Samuel Eto’o','Zlatan Ibrahimović'],['Luis Figo','Ronaldo Nazário'],['Diego Simeone'],['Ronaldinho','Zlatan Ibrahimović','Rivaldo'],['Kaká'],['Fernando Torres'],['Dani Alves','Arthur Melo'],['Zinedine Zidane','Cristiano Ronaldo'],['Álvaro Morata']
+]},
+{level:'medio',top:['Liverpool','Manchester City','Manchester United'],left:['Chelsea','Arsenal','Tottenham'],answers:[
+ ['Fernando Torres','Daniel Sturridge'],['Kevin De Bruyne','Raheem Sterling'],['Juan Mata','Romelu Lukaku'],['Alex Oxlade-Chamberlain'],['Samir Nasri','Bacary Sagna'],['Robin van Persie'],['Peter Crouch'],['Kyle Walker'],['Dimitar Berbatov','Michael Carrick']
+]},
+{level:'dificil',top:['Ajax','PSV','Feyenoord'],left:['Barcelona','Real Madrid','Manchester United'],answers:[
+ ['Luis Suárez','Frenkie de Jong'],['Memphis Depay'],['Giovanni van Bronckhorst'],['Wesley Sneijder'],['Ruud van Nistelrooy'],['Robin van Persie'],['Daley Blind'],['Ruud van Nistelrooy'],['Robin van Persie']
+]},
+{level:'dificil',top:['Bayern Múnich','Borussia Dortmund','Bayer Leverkusen'],left:['Manchester United','Arsenal','Chelsea'],answers:[
+ ['Bastian Schweinsteiger','Owen Hargreaves'],['Jadon Sancho'],['Dimitar Berbatov'],['Serge Gnabry'],['Pierre-Emerick Aubameyang'],['Bernd Leno'],['Michael Ballack'],['Christian Pulisic'],['Kai Havertz']
+]},
+{level:'dificil',top:['Barcelona','Real Madrid','Atlético de Madrid'],left:['Inter','Milan','Juventus'],answers:[
+ ['Samuel Eto’o','Zlatan Ibrahimović'],['Luis Figo','Ronaldo Nazário'],['Diego Simeone'],['Ronaldinho','Zlatan Ibrahimović'],['Kaká'],['Fernando Torres'],['Dani Alves','Arthur Melo'],['Zinedine Zidane','Cristiano Ronaldo'],['Álvaro Morata']
+]}
+);
+
 function gridKey(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
 
@@ -559,13 +590,21 @@ function nationalitySubmit(){const s=window.nationalityState;const input=$('nati
 function nationalityAnswer(name,typed){const s=window.nationalityState;if(!s||s.answered)return;s.answered=true;const input=$('nationalityGuess');if(input)input.disabled=true;const ok=name===s.team.name;if(ok){award(level==='dificil'?30:level==='medio'?20:10);playGameSound('correct');$('nationalityFeedback').innerHTML='<p class="success-feedback">¡Correcto! Era '+s.team.name+'.</p>';}else{playGameSound('wrong');$('nationalityFeedback').innerHTML='<p class="error-feedback">Incorrecto. Tu respuesta: '+(typed||'')+'. El club era '+s.team.name+'.</p>';}$('nationalityFeedback').innerHTML+='<p class="explanation">Formación '+s.team.formation+' · '+s.team.league+'</p><button class="primary" onclick="nationalityGame()">SIGUIENTE EQUIPO →</button>';}
 function footballGrid(){
  const pool=grids.map((g,i)=>({g,i})).filter(x=>x.g.level===level);
- if(!window.gridDeckLevel||window.gridDeckLevel!==level){gridDeck=[];window.gridDeckLevel=level;}
- if(!gridDeck.length)gridDeck=pool.map(x=>x.i).sort(()=>Math.random()-.5);
- let g=grids[gridDeck.pop()];window.grid=g;gridAnswers={};
- let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya jugado en ambos.')+
- '<div class="grid-clubs"><div class="grid-corner"></div>'+g.top.map(c=>'<div class="grid-club-head" title="'+c+'">'+clubBadge(c)+'</div>').join('')+
- g.left.map((c,r)=>'<div class="grid-club-side" title="'+c+'">'+clubBadge(c)+'</div>'+g.top.map((t,col)=>'<div class="grid-cell"><input id="cell'+(r*3+col)+'" placeholder="Jugador" autocomplete="off"></div>').join('')).join('')+
- '</div><p class="muted">Completa las nueve casillas. No repitas jugadores. Hay '+(gridDeck.length+1)+' cuadrículas distintas antes de volver a empezar.</p><button class="primary" onclick="checkGrid()">COMPROBAR</button><div id="gridResult"></div>';open(html);
+ if(!pool.length){open(header('🔲 FOOTBALL GRID','No hay tableros para esta dificultad todavía.'));return;}
+ if(!window.gridDeckLevel||window.gridDeckLevel!==level){gridDeck=[];window.gridDeckLevel=level;window.gridSeenBoards=[];}
+ if(!window.gridSeenBoards)window.gridSeenBoards=[];
+ if(!gridDeck.length){
+  const unseen=pool.filter(x=>!window.gridSeenBoards.includes(x.i));
+  const refill=unseen.length?unseen:pool;
+  gridDeck=refill.map(x=>x.i).sort(()=>Math.random()-.5);
+  if(!unseen.length)window.gridSeenBoards=[];
+ }
+ const chosen=gridDeck.pop();window.gridSeenBoards.push(chosen);
+ const g=grids[chosen];window.grid=g;gridAnswers={};
+ let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya pertenecido a ambos.')+
+ '<div class="grid-clubs"><div class="grid-corner">CRUCES</div>'+g.top.map(c=>'<div class="grid-club-head" title="'+c+'">'+clubBadge(c)+'<small>'+c+'</small></div>').join('')+
+ g.left.map((c,r)=>'<div class="grid-club-side" title="'+c+'">'+clubBadge(c)+'<small>'+c+'</small></div>'+g.top.map((t,col)=>'<div class="grid-cell"><input id="cell'+(r*3+col)+'" placeholder="Jugador" autocomplete="off" aria-label="'+c+' y '+t+'"></div>').join('')).join('')+
+ '</div><p class="muted">Tablero '+window.gridSeenBoards.length+' de '+pool.length+' en dificultad '+level+'. No se repiten hasta recorrer todos los tableros.</p><button class="primary" onclick="checkGrid()">COMPROBAR RESPUESTAS</button><div id="gridResult"></div>';open(html);
 }
 function checkGrid(){
  let g=window.grid,correct=0,usedNames=new Set(),results=[];
