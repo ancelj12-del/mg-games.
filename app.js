@@ -218,7 +218,8 @@ const grids=[
   ['Arturo Vidal','Mario Mandžukić','Douglas Costa','Kingsley Coman']
  ]}
 ];
-function gridKey(value){return (value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function gridKey(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
 function footballGrid(){
  let g=grids[Math.floor(Math.random()*grids.length)];window.grid=g;gridAnswers={};
  let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya jugado en ambos.')+
@@ -230,15 +231,16 @@ function checkGrid(){
  let g=window.grid,correct=0,usedNames=new Set(),results=[];
  g.answers.forEach((accepted,i)=>{
   const input=$('cell'+i),raw=input.value.trim(),key=gridKey(raw);
-  const match=accepted.find(name=>gridKey(name)===key);
-  const duplicate=key&&usedNames.has(key);
-  if(key&&!duplicate)usedNames.add(key);
+  const match=accepted.find(name=>gridKey(name)===key||gridWords(name).includes(key));
+  const canonical=match?gridKey(match):key;
+  const duplicate=!!canonical&&usedNames.has(canonical);
+  if(canonical&&!duplicate&&match)usedNames.add(canonical);
   const ok=!!match&&!duplicate;
   input.classList.toggle('grid-correct',ok);input.classList.toggle('grid-wrong',!ok);
   input.disabled=true;
   if(ok){correct++;results.push('<span class="grid-ok">✓ '+match+'</span>');}
   else if(duplicate){results.push('<span class="grid-no">Repetido: '+raw+'</span>');}
-  else{results.push('<span class="grid-no">Respuesta aceptada: '+accepted.slice(0,4).join(', ')+(accepted.length>4?'…':'')+'</span>');}
+  else{results.push('<span class="grid-no">Ejemplos válidos: '+accepted.slice(0,4).join(', ')+(accepted.length>4?'…':'')+'</span>');}
  });
  if(correct)award(correct*5);
  $('gridResult').innerHTML='<p class="feedback">'+correct+'/9 respuestas aceptadas · +'+correct*5+' puntos</p><div class="grid-review">'+results.map((r,i)=>'<div><b>Casilla '+(i+1)+':</b> '+r+'</div>').join('')+'</div><button class="secondary" onclick="footballGrid()">Otra cuadrícula</button>';
