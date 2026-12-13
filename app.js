@@ -554,6 +554,11 @@ function countryBadge(name){
  if(!id)return '<span class="country-crest-fallback">⚽</span>';
  return '<img class="country-crest" src="https://crests.football-data.org/'+id+'.png" alt="" aria-hidden="true">';
 }
+function countryLineup(clubs){
+ const slots=[];
+ for(let i=0;i<11;i++)slots.push(clubs[i%clubs.length]);
+ return slots;
+}
 function countryGame(){
  const pool=countryRounds.filter(x=>x.level===level);
  let available=pool.filter(x=>!usedCountryRounds.includes(x.country+'|'+x.clubs.join('|')));
@@ -562,7 +567,7 @@ function countryGame(){
  usedCountryRounds.push(round.country+'|'+round.clubs.join('|'));
  window.countryState={round,answered:false};
  open(header('🗺️ ADIVINA EL PAÍS','Observa los escudos. Cada uno representa a un futbolista de esa nacionalidad.')+
- '<div class="box country-box"><div class="country-crests">'+round.clubs.map(c=>'<div class="country-crest-tile">'+countryBadge(c)+'</div>').join('')+'</div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="if(event.key===\'Enter\')countrySubmit()"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
+ '<div class="box country-box"><div class="country-crests country-lineup">'+countryLineup(round.clubs).map((c,i)=>'<div class="country-crest-tile" title="Jugador '+(i+1)+'">'+countryBadge(c)+'</div>').join('')+'</div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="if(event.key===\'Enter\')countrySubmit()"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
 }
 function countrySubmit(){
  const st=window.countryState,input=$('countryGuess');if(!st||!input||st.answered)return;
