@@ -348,10 +348,11 @@ function guess(){
  if(used.filter(n=>pool.some(p=>p.name===n)).length>=pool.length)used=used.filter(n=>!pool.some(p=>p.name===n));
  const available=pool.filter(p=>!used.includes(p.name));
  const p=available[Math.floor(Math.random()*available.length)];used.push(p.name);const i=0;
- let clues=(level==='dificil'&&p.hardClues)?p.hardClues.slice():p.clues.slice().reverse();
- if(clues.length<3)clues=[...clues,'Ha defendido los colores de '+p.clubs.join(', ')+'.'];
- window.guessData={p,i,clues,images:0};
+ // Pistas biográficas específicas en todas las dificultades; evita abrir con nacionalidad o posición genérica.
+ let clues=(p.hardClues&&p.hardClues.length>=3)?p.hardClues.slice():p.clues.slice();
+ if(clues.length<3)clues=[...clues,'Su trayectoria incluye '+p.clubs.join(', ')+'.'];
  const opts=[p.name,...pool.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ window.guessData={p,i,clues,images:0};
  open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Pistas progresivas sobre su carrera.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel" aria-live="polite"></div><div class="options">'+opts.map(n=>'<button class="option player-mode-option guess-answer" data-name="'+n+'" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function nextHint(){let s=window.guessData;if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];const p=document.querySelector('.clue-progress');if(p)p.textContent='Pista '+(s.i+1)+' de '+s.clues.length;}
@@ -472,6 +473,7 @@ grids.push(
 );
 
 function gridKey(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function gridSurname(value){const parts=(value||'').trim().split(/\\s+/);return gridKey(parts[parts.length-1]||'');}
 function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
 
 const nationalityTeams=[
@@ -612,7 +614,7 @@ function checkGrid(){
  let g=window.grid,correct=0,usedNames=new Set(),results=[];
  g.answers.forEach((accepted,i)=>{
   const input=$('cell'+i),raw=input.value.trim(),key=gridKey(raw);
-  const match=accepted.find(name=>gridKey(name)===key);
+  const match=accepted.find(name=>gridKey(name)===key)||accepted.find(name=>gridSurname(name)===key);
   const canonical=match?gridKey(match):key;
   const duplicate=!!canonical&&usedNames.has(canonical);
   if(canonical&&!duplicate&&match)usedNames.add(canonical);
