@@ -42,3 +42,14 @@
 .explanation{color:#e3eee7;background:#17271f;border-left:4px solid #a8e66a;padding:12px 15px;border-radius:7px;line-height:1.55}
 @keyframes hintIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.hint-panel{font-size:16px;padding:16px}.hint-panel p{font-size:16px}.panel{width:97vw}}
+
+/* Ajustes de pistas y recorrido de clubes */
+.club-timeline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:12px 4px}
+.club-timeline .club-logo-item{display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;padding:5px;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:10px}
+.club-timeline .club-badge{width:30px;height:30px;max-width:30px;object-fit:contain}
+.club-timeline .club-chip{min-height:30px;padding:4px 6px;font-size:9px}
+.club-arrow{font-size:17px;color:#9be6b1;font-weight:900;line-height:1}
+.player-clue{font-size:20px;line-height:1.5;font-weight:700;padding:16px;background:#183328;border-left:4px solid #a8e66a;border-radius:10px}
+.clue-progress{font-size:12px;color:#a8e6c1;margin:0 0 10px}
+.wild-club-image{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto;padding:14px;max-width:300px;background:#20392b;border-radius:12px;font-size:16px}
+.wild-club-image img{width:54px;height:54px;object-fit:contain}
