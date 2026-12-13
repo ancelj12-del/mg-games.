@@ -116,3 +116,11 @@
  .nationality-formation{gap:6px}
  .nation-flag{width:40px;height:40px;font-size:22px}
 }
+
+/* Entrada libre para Adivina el club por nacionalidades */
+.nationality-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;max-width:760px;margin:20px auto 8px;padding:0 8px}
+.nationality-entry label{grid-column:1/-1;color:var(--text,#fff);font-weight:800;font-size:1.05rem;text-align:left}
+.nationality-entry input{width:100%;min-width:0;box-sizing:border-box;padding:15px 16px;border:2px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(0,0,0,.28);color:#fff;font-size:1.05rem;outline:none}
+.nationality-entry input:focus{border-color:#45d483;box-shadow:0 0 0 3px rgba(69,212,131,.16)}
+.nationality-entry .primary{min-height:50px;padding:0 20px;white-space:nowrap}
+@media(max-width:560px){.nationality-entry{grid-template-columns:1fr}.nationality-entry label{grid-column:auto}.nationality-entry .primary{width:100%}}
