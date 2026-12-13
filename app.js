@@ -293,6 +293,45 @@ const grids=[
   ['Arturo Vidal','Mario Mandžukić','Douglas Costa','Kingsley Coman']
  ]}
 ];
+
+grids.push(
+{level:'facil',top:['Arsenal','Chelsea','Manchester United'],left:['Real Madrid','Barcelona','Juventus'],answers:[
+ ['Mesut Özil','José Antonio Reyes'],['Thibaut Courtois','Eden Hazard','Ricardo Carvalho'],['Cristiano Ronaldo','David Beckham'],
+ ['Thierry Henry','Cesc Fàbregas'],['Cesc Fàbregas','Pedro','Juliano Belletti'],['Gerard Piqué','Zlatan Ibrahimović'],
+ ['Aaron Ramsey','Wojciech Szczęsny'],['Juan Cuadrado'],['Cristiano Ronaldo','Patrice Evra']
+]},
+{level:'facil',top:['Atlético de Madrid','Inter','Milan'],left:['Barcelona','Real Madrid','Chelsea'],answers:[
+ ['Antoine Griezmann','Luis Suárez','David Villa'],['Samuel Eto’o','Zlatan Ibrahimović','Maxwell'],['Ronaldinho','Zlatan Ibrahimović','Rivaldo'],
+ ['Álvaro Morata','Theo Hernández'],['Luis Figo','Ronaldo Nazário'],['Kaká','Ronaldo Nazário','Clarence Seedorf'],
+ ['Diego Costa','Filipe Luís','Thibaut Courtois'],['Samuel Eto’o'],['Hernán Crespo','Andriy Shevchenko']
+]},
+{level:'medio',top:['Liverpool','Manchester City','Bayern Múnich'],left:['Barcelona','Real Madrid','Inter'],answers:[
+ ['Luis Suárez','Javier Mascherano','Philippe Coutinho'],['Yaya Touré','Claudio Bravo'],['Thiago Alcántara','Philippe Coutinho'],
+ ['Xabi Alonso','Álvaro Arbeloa','Michael Owen'],['Danilo','Robinho'],['Xabi Alonso','James Rodríguez','David Alaba','Toni Kroos'],
+ ['Xherdan Shaqiri'],['Edin Džeko'],['Xherdan Shaqiri','Ivan Perišić','Lúcio']
+]},
+{level:'medio',top:['Barcelona','Paris Saint-Germain','Juventus'],left:['Real Madrid','Inter','Milan'],answers:[
+ ['Luis Figo','Ronaldo Nazário','Luis Enrique','Samuel Eto’o'],['Ángel Di María','Sergio Ramos','David Beckham'],['Zinedine Zidane','Cristiano Ronaldo','Álvaro Morata'],
+ ['Samuel Eto’o','Zlatan Ibrahimović','Maxwell'],['Thiago Motta','Maxwell'],['Zlatan Ibrahimović','Arturo Vidal'],
+ ['Ronaldinho','Zlatan Ibrahimović','Rivaldo'],['David Beckham','Ronaldinho'],['Andrea Pirlo','Zlatan Ibrahimović']
+]},
+{level:'dificil',top:['Chelsea','Arsenal','Liverpool'],left:['Real Madrid','Barcelona','Juventus'],answers:[
+ ['Thibaut Courtois','Eden Hazard','Ricardo Carvalho'],['Mesut Özil','José Antonio Reyes'],['Xabi Alonso','Álvaro Arbeloa','Michael Owen'],
+ ['Cesc Fàbregas','Pedro','Juliano Belletti'],['Thierry Henry','Cesc Fàbregas'],['Luis Suárez','Javier Mascherano','Philippe Coutinho'],
+ ['Juan Cuadrado'],['Aaron Ramsey','Wojciech Szczęsny'],['Emre Can']
+]},
+{level:'dificil',top:['Tottenham','Bayern Múnich','Chelsea'],left:['Real Madrid','Arsenal','Manchester United'],answers:[
+ ['Gareth Bale','Luka Modrić'],['Toni Kroos','James Rodríguez','Arjen Robben','David Alaba'],['Thibaut Courtois','Eden Hazard'],
+ ['Sol Campbell','Emmanuel Adebayor'],['Serge Gnabry'],['Petr Čech','Ashley Cole'],
+ ['Dimitar Berbatov','Michael Carrick'],['Bastian Schweinsteiger','Owen Hargreaves'],['Juan Mata','Romelu Lukaku','Nemanja Matić']
+]},
+{level:'dificil',top:['Paris Saint-Germain','Borussia Dortmund','Manchester City'],left:['Barcelona','Real Madrid','Liverpool'],answers:[
+ ['Lionel Messi','Neymar Jr.','Dani Alves'],['Ousmane Dembélé','Pierre-Emerick Aubameyang'],['Yaya Touré','Claudio Bravo'],
+ ['Ángel Di María','Sergio Ramos','David Beckham'],['Achraf Hakimi','Nuri Şahin'],['Danilo','Robinho'],
+ ['Georginio Wijnaldum','Mamadou Sakho'],['Nuri Şahin'],['Raheem Sterling','James Milner']
+]}
+);
+
 function gridKey(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
 
@@ -326,7 +365,9 @@ function nationality5050(){const s=window.nationalityState;if(!s||s.answered||s.
 function nationalityImage(){const s=window.nationalityState;if(!s||s.answered||s.image>=2)return;s.image++;const t=s.team;$('nationalityClue').classList.add('visible');$('nationalityClue').innerHTML='<strong>🖼️ JUGADOR RECONOCIDO</strong><img class="wild-image" src="'+img(s.image===2&&t.legendImage2?t.legendImage2:t.legendImage)+'" alt="Jugador relacionado con el club"><p>'+((s.image===2&&t.legend2)?t.legend2:t.legend)+' pasó por este club.</p>';$('nimage').textContent='🖼️ Imagen ×'+(2-s.image);if(s.image===2)$('nimage').disabled=true;}
 function nationalityAnswer(name){const s=window.nationalityState;if(!s||s.answered)return;s.answered=true;document.querySelectorAll('.nationality-option').forEach(b=>{b.disabled=true;if(b.dataset.name===s.team.name)b.classList.add('correct-answer');else if(b.dataset.name===name)b.classList.add('wrong-answer');});const ok=name===s.team.name;if(ok){award(level==='dificil'?30:level==='medio'?20:10);playGameSound('correct');$('nationalityFeedback').innerHTML='<p class="success-feedback">¡Correcto! Era '+s.team.name+'.</p>';}else{playGameSound('wrong');$('nationalityFeedback').innerHTML='<p class="error-feedback">Incorrecto. El equipo era '+s.team.name+'.</p>';}$('nationalityFeedback').innerHTML+='<p class="explanation">Formación '+s.team.formation+' · '+s.team.league+'</p><button class="primary" onclick="nationalityGame()">SIGUIENTE EQUIPO →</button>';}
 function footballGrid(){
- if(!gridDeck.length)gridDeck=Array.from({length:grids.length},(_,i)=>i).sort(()=>Math.random()-.5);
+ const pool=grids.map((g,i)=>({g,i})).filter(x=>x.g.level===level);
+ if(!window.gridDeckLevel||window.gridDeckLevel!==level){gridDeck=[];window.gridDeckLevel=level;}
+ if(!gridDeck.length)gridDeck=pool.map(x=>x.i).sort(()=>Math.random()-.5);
  let g=grids[gridDeck.pop()];window.grid=g;gridAnswers={};
  let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya jugado en ambos.')+
  '<div class="grid-clubs"><div class="grid-corner"></div>'+g.top.map(c=>'<div class="grid-club-head" title="'+c+'">'+clubBadge(c)+'</div>').join('')+
@@ -337,7 +378,7 @@ function checkGrid(){
  let g=window.grid,correct=0,usedNames=new Set(),results=[];
  g.answers.forEach((accepted,i)=>{
   const input=$('cell'+i),raw=input.value.trim(),key=gridKey(raw);
-  const match=accepted.find(name=>gridKey(name)===key||gridWords(name).includes(key));
+  const match=accepted.find(name=>gridKey(name)===key);
   const canonical=match?gridKey(match):key;
   const duplicate=!!canonical&&usedNames.has(canonical);
   if(canonical&&!duplicate&&match)usedNames.add(canonical);
