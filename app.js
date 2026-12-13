@@ -37,7 +37,7 @@ players.push(
 {name:'Andrea Pirlo',clubs:['Milan','Juventus','Inter'],clues:['Es italiano.','Fue mediocampista organizador.','Jugó en Milan y Juventus.'],hardClues:['Ganó dos Champions con Milan.','Fue campeón del mundo en 2006.','Comenzó su carrera en Brescia y también pasó por Inter.'],image:'Andrea Pirlo 2012.jpg'},
 {name:'Kaká',clubs:['Milan','Real Madrid'],clues:['Es brasileño.','Ganó el Balón de Oro en 2007.','Jugó en Milan y Real Madrid.'],hardClues:['Fue el último ganador del Balón de Oro antes del dominio Messi-Cristiano.','Ganó la Champions 2007 con Milan.','Su etapa europea comenzó en Milan tras salir de São Paulo.'],image:'Kaka 2007.jpg'},
 {name:'Zlatan Ibrahimović',clubs:['Ajax','Juventus','Inter','Barcelona','Milan','Paris Saint-Germain'],clues:['Es sueco.','Jugó en varios gigantes europeos.','Pasó por Barcelona, Milan y PSG.'],hardClues:['Ganó ligas en Países Bajos, Italia, España y Francia.','Su chilena ante Inglaterra fue elegida Premio Puskás 2013.','Nunca ganó la Champions League.'],image:'Zlatan Ibrahimovic 2012.jpg'},
-{name:'Cesc Fàbregas',clubs:['Arsenal','Barcelona','Chelsea'],clues:['Es español.','Fue campeón del mundo en 2010.','Jugó en Arsenal, Barcelona y Chelsea.'],hardClues:['Fue capitán del Arsenal siendo muy joven.','Asistió a Iniesta en el gol de la final del Mundial 2010? No: su pase fue en la jugada previa de la prórroga.','Ganó la Premier League con Chelsea.'],image:'Cesc Fabregas 2015.jpg'}
+{name:'Cesc Fàbregas',clubs:['Arsenal','Barcelona','Chelsea'],clues:['Es español.','Fue campeón del mundo en 2010.','Jugó en Arsenal, Barcelona y Chelsea.'],hardClues:['Fue capitán del Arsenal siendo muy joven.','Ganó la Premier League con Chelsea.','Formó parte de la selección española campeona del mundo en 2010.'],image:'Cesc Fabregas 2015.jpg'}
 );
 
 players.push(
@@ -67,7 +67,7 @@ players.push(
 {name:'Juan Mata',clubs:['Valencia','Chelsea','Manchester United','Galatasaray'],clues:['Es español.','Es mediapunta zurdo.','Ganó la Champions con Chelsea.'],hardClues:['Fue campeón del mundo en 2010.','Ganó dos Europa League con clubes ingleses.','También jugó en Valencia y Galatasaray.'],image:'Juan Mata 2018.jpg'},
 {name:'Patrice Evra',clubs:['Manchester United','Juventus','Monaco'],clues:['Es francés.','Fue lateral izquierdo.','Jugó finales de Champions con Manchester United y Juventus.'],hardClues:['Ganó cinco Premier League.','Fue subcampeón de la Champions 2015 con Juventus.','Comenzó su carrera profesional en Italia.'],image:'Patrice Evra 2011.jpg'},
 {name:'Gianluigi Buffon',clubs:['Parma','Juventus','Paris Saint-Germain'],clues:['Es italiano.','Fue portero.','Es campeón del mundo en 2006.'],hardClues:['Ganó la Copa UEFA 1999 con Parma.','Jugó una temporada en PSG.','Disputó tres finales de Champions con Juventus.'],image:'Gianluigi Buffon 2018.jpg'},
-{name:'Hernán Crespo',clubs:['Parma','Inter','Milan','Chelsea'],clues:['Es argentino.','Fue delantero centro.','Jugó en Parma, Milan, Inter y Chelsea.'],hardClues:['Fue máximo goleador de la Champions 2002-03.','Anotó dos goles en la final de Champions 2005.','Ganó la Copa UEFA 1999 con Parma.'],image:'Hernan Crespo 2006.jpg'},
+{name:'Hernán Crespo',clubs:['Parma','Inter','Milan','Chelsea'],clues:['Es argentino.','Fue delantero centro.','Jugó en Parma, Milan, Inter y Chelsea.'],hardClues:['Anotó en la final de la Copa UEFA 1999 con Parma.','Anotó dos goles en la final de Champions 2005.','Ganó la Copa UEFA 1999 con Parma.'],image:'Hernan Crespo 2006.jpg'},
 {name:'Lilian Thuram',clubs:['Juventus','Barcelona','Parma'],clues:['Es francés.','Fue defensa central y lateral.','Ganó el Mundial 1998.'],hardClues:['Jugó en Parma y Juventus en Italia.','Terminó su carrera en Barcelona.','Es padre de Marcus y Khéphren Thuram.'],image:'Lilian Thuram 2008.jpg'},
 {name:'Arjen Robben',clubs:['Chelsea','Real Madrid','Bayern Múnich'],clues:['Es neerlandés.','Fue extremo derecho zurdo.','Marcó el gol de la final de Champions 2013.'],hardClues:['Jugó en Chelsea y Real Madrid antes de Bayern.','Fue subcampeón del Mundial 2010.','Su jugada característica era recortar hacia dentro y disparar.'],image:'Arjen Robben 2014.jpg'},
 {name:'Bastian Schweinsteiger',clubs:['Bayern Múnich','Manchester United'],clues:['Es alemán.','Fue mediocampista.','Ganó el Mundial 2014.'],hardClues:['Ganó la Champions 2013 con Bayern.','Pasó por Manchester United y Chicago Fire.','Comenzó como extremo antes de consolidarse en el centro del campo.'],image:'Bastian Schweinsteiger 2014.jpg'}
@@ -79,7 +79,7 @@ dificil:['Dunga','Zé Roberto','Wesley Fofana','Patrice Evra','Gianluigi Buffon'
 };
 players.forEach(p=>{p.tier=Object.keys(playerTiers).find(t=>playerTiers[t].includes(p.name))||'medio';});
 const originalHardClues={
-'Lionel Messi':['Fue máximo goleador de LaLiga en ocho temporadas.','Marcó en dos finales de Copa América y ganó la de 2021.','Anotó 91 goles oficiales durante el año natural 2012.'],
+'Lionel Messi':['Fue máximo goleador de LaLiga en ocho temporadas.','Fue máximo goleador compartido y elegido mejor jugador de la Copa América 2021.','Anotó 91 goles oficiales durante el año natural 2012.'],
 'Cristiano Ronaldo':['Ha marcado en cinco ediciones distintas de la Copa del Mundo.','Ganó la Eurocopa 2016 con Portugal.','Fue máximo goleador de la Champions en siete temporadas.'],
 'Neymar Jr.':['Marcó en la final de Champions 2015 ante Juventus.','Su fichaje por PSG en 2017 estableció un récord mundial.','Debutó como profesional con Santos en Brasil.'],
 'Kylian Mbappé':['Anotó un hat-trick en la final del Mundial 2022.','Marcó en las finales mundialistas de 2018 y 2022.','Su debut profesional llegó con Monaco.'],
@@ -392,7 +392,7 @@ const grids=[
   ['Luis Figo','Ronaldo Nazário','Michael Laudrup','Luis Enrique','Samuel Eto’o'],
   ['Xabi Alonso','Álvaro Arbeloa','Steve McManaman','Michael Owen'],
   ['Toni Kroos','David Alaba','James Rodríguez','Arjen Robben'],
-  ['Luis Suárez','Javier Mascherano','Philippe Coutinho','Luis García'],
+  ['Gerard Piqué','Zlatan Ibrahimović'],
   ['Michael Owen','Paul Ince','Phil Chisnall'],
   ['Bastian Schweinsteiger','Owen Hargreaves'],
   ['Dani Alves','Arthur Melo','Miralem Pjanić','Gianluca Zambrotta','Lilian Thuram'],
