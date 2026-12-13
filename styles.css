@@ -124,3 +124,46 @@
 .nationality-entry input:focus{border-color:#45d483;box-shadow:0 0 0 3px rgba(69,212,131,.16)}
 .nationality-entry .primary{min-height:50px;padding:0 20px;white-space:nowrap}
 @media(max-width:560px){.nationality-entry{grid-template-columns:1fr}.nationality-entry label{grid-column:auto}.nationality-entry .primary{width:100%}}
+
+
+/* MG GAMES — rediseño de temporada */
+:root{--mg-bg:#080d18;--mg-panel:#111a2b;--mg-lime:#c8ff4d;--mg-cyan:#57e4ff}
+body{background:radial-gradient(ellipse at 78% 0%,#20365a 0,transparent 38%),linear-gradient(180deg,#080d18,#0c1423 55%,#080d18);color:#f4f7ff}
+.top{background:#0a1220ed;border-bottom:1px solid #263750;backdrop-filter:blur(16px)}
+.logo span,footer span{color:var(--mg-lime)}
+.hero{max-width:1280px;margin:0 auto;padding:76px 5%;background:radial-gradient(circle at 80% 50%,#263c5b66,transparent 32%)}
+.hero h1{letter-spacing:-2px;font-size:clamp(42px,6vw,76px);line-height:.98}
+.hero h1 em{color:var(--mg-lime);text-shadow:0 0 32px #c8ff4d33}
+.eyebrow{color:var(--mg-cyan);letter-spacing:2.5px}
+.cta{background:var(--mg-lime);color:#111827;border-radius:12px;box-shadow:0 8px 30px #c8ff4d26}
+.ghost{border:1px solid #40516d;background:#142138;color:#fff;border-radius:12px}
+.ball{filter:drop-shadow(0 20px 30px #0009);font-size:clamp(120px,19vw,230px)}
+.sticker{background:var(--mg-lime);color:#101827}
+.modes>div{background:linear-gradient(145deg,#17243a,#101a2c);border:1px solid #2a3c57;border-radius:15px}
+.games{max-width:1280px;padding-top:28px}
+.heading h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1px}
+.filters button{border:1px solid #34465f;background:#121e31;color:#dce7f8}
+.filters .selected{background:var(--mg-lime);border-color:var(--mg-lime);color:#101827}
+.grid{gap:17px}
+.card{background:linear-gradient(150deg,#1b2b44,#111b2d 75%);border:1px solid #2e4362;border-radius:19px;min-height:225px;box-shadow:0 12px 35px #0002}
+.card:hover{transform:translateY(-6px);border-color:var(--mg-lime);box-shadow:0 18px 40px #0005}
+.card .ico{width:58px;height:58px;display:grid;place-items:center;background:#263956;border:1px solid #405879;border-radius:16px}
+.card .tag{color:var(--mg-cyan)}.card button{color:var(--mg-lime)}
+.about{background:linear-gradient(110deg,#1d3150,#111b2d);border:1px solid #304665}
+footer{background:#080d18;color:#f4f7ff}
+.modal{background:#030712ef;backdrop-filter:blur(9px)}
+.panel{background:linear-gradient(155deg,#17243a,#0d1626);border:1px solid #3a4e6d;border-radius:24px;box-shadow:0 30px 100px #000b}
+.panel .box{background:#0c1728;border:1px solid #293d59;border-radius:17px}
+.level{background:#15233a;border:1px solid #344a69;color:#eaf1ff}
+.level.selected{background:var(--mg-lime);border-color:var(--mg-lime);color:#101827}
+.primary{background:var(--mg-lime);color:#101827;border-radius:11px}
+.secondary{background:#1b2d49;border:1px solid #405878;color:#f4f7ff;border-radius:11px}
+.option{background:#172640;border:1px solid #3b5274;color:#f4f7ff}
+.option:hover:not(:disabled){background:#223958;border-color:var(--mg-cyan)}
+.grid-club-head,.grid-club-side{background:linear-gradient(145deg,#203653,#132238);border-color:#38506f;flex-direction:column;gap:5px}
+.grid-club-head small,.grid-club-side small{font-size:9px;color:#d6e5ff;text-align:center;line-height:1.1}
+.grid-cell input{background:#0c1728;border:1px solid #3a506f;color:#fff;min-height:54px;font-weight:800}
+.grid-cell input:focus{outline:2px solid var(--mg-cyan);border-color:var(--mg-cyan)}
+.nationality-entry input{background:#0b1729;border-color:#3d5475}
+@media(max-width:850px){.hero{padding:54px 24px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero h1{font-size:43px}.grid{grid-template-columns:1fr}.card{min-height:185px}.grid-clubs{grid-template-columns:48px repeat(3,minmax(0,1fr))}.grid-club-head small,.grid-club-side small{font-size:7px}}
