@@ -549,6 +549,9 @@ function countrySubmit(){
  const ok=value===answer||norm(countryAliases[input.value.trim().toLowerCase()]||'')===answer;
  if(ok){award(level==='dificil'?30:level==='medio'?20:10);playGameSound('correct');$('countryFeedback').innerHTML='<p class="success-feedback">¡Correcto! Era '+st.round.country+'.</p>';}
  else{playGameSound('wrong');$('countryFeedback').innerHTML='<p class="error-feedback">Incorrecto. Era '+st.round.country+'.</p>';}
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const revealed=st.round.players.map((p,i)=>'<div class="country-reveal-player"><span class="country-reveal-number">'+(i+1)+'</span><span class="country-reveal-name">'+esc(p.name)+'</span><span class="country-reveal-club">'+esc(p.club)+'</span></div>').join('');
+ $('countryFeedback').innerHTML+='<section class="country-reveal"><h3>ALINEACIÓN TITULAR</h3><p>Los 11 jugadores de '+esc(st.round.country)+'</p><div class="country-reveal-grid">'+revealed+'</div></section>';
  $('countryFeedback').innerHTML+='<button class="primary" onclick="countryGame()">SIGUIENTE PAÍS →</button>';
 }
 
