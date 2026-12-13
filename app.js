@@ -195,10 +195,53 @@ function guess(){
 function nextHint(){let s=window.guessData;if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];const p=document.querySelector('.clue-progress');if(p)p.textContent='Pista '+(s.i+1)+' de '+s.clues.length;}
 function guessAnswer(n){let p=window.guessData.p;if(n===p.name){award(20);playGameSound('correct');}else playGameSound('wrong');$('feedback').textContent=n===p.name?'¡Lo adivinaste! +20 puntos':'Era '+p.name;$('reveal').innerHTML='<img class="answer-image" src="'+img(p.image)+'" alt="'+p.name+'"><button class="primary" onclick="guess()">Siguiente jugador</button>';}
 const grids=[
- {top:['Barcelona','Manchester City','Real Madrid'],left:['Paris Saint-Germain','Liverpool','Juventus'],answers:[['Messi'],['Dani Alves'],['Neymar'],['Xavi'],['Thierry Henry'],['Cristiano Ronaldo'],['Neymar'],['Dani Alves'],['Cristiano Ronaldo']]},
- {top:['Barcelona','Liverpool','Bayern Múnich'],left:['Real Madrid','Manchester United','Juventus'],answers:[['Luis Suárez'],['Thierry Henry'],['Coutinho'],['Cristiano Ronaldo'],['Cristiano Ronaldo'],['Di María'],['Dani Alves'],['Cristiano Ronaldo'],['Douglas Costa']]}
+ {top:['Barcelona','Real Madrid','Juventus'],left:['Paris Saint-Germain','Liverpool','Bayern Múnich'],answers:[
+  ['Lionel Messi','Neymar Jr.','Dani Alves'],
+  ['Ángel Di María','Sergio Ramos','David Beckham','Jesé'],
+  ['Moise Kean'],
+  ['Luis Suárez','Philippe Coutinho','Javier Mascherano','Thiago Alcántara','Luis García'],
+  ['Xabi Alonso','Álvaro Arbeloa','Steve McManaman','Michael Owen'],
+  ['Emre Can','Arthur Melo'],
+  ['Arturo Vidal','Philippe Coutinho','Thiago Alcántara','Robert Lewandowski'],
+  ['Toni Kroos','David Alaba','James Rodríguez','Arjen Robben'],
+  ['Arturo Vidal','Mario Mandžukić','Douglas Costa','Kingsley Coman']
+ ]},
+ {top:['Barcelona','Liverpool','Bayern Múnich'],left:['Real Madrid','Manchester United','Juventus'],answers:[
+  ['Luis Figo','Ronaldo Nazário','Michael Laudrup','Luis Enrique','Samuel Eto’o'],
+  ['Xabi Alonso','Álvaro Arbeloa','Steve McManaman','Michael Owen'],
+  ['Toni Kroos','David Alaba','James Rodríguez','Arjen Robben'],
+  ['Gerard Piqué','Zlatan Ibrahimović','David Beckham','Jordi Cruyff'],
+  ['Michael Owen','Paul Ince','Peter Beardsley'],
+  ['Bastian Schweinsteiger','Owen Hargreaves'],
+  ['Dani Alves','Arthur Melo','Miralem Pjanić','Gianluca Zambrotta','Lilian Thuram'],
+  ['Emre Can','Arthur Melo'],
+  ['Arturo Vidal','Mario Mandžukić','Douglas Costa','Kingsley Coman']
+ ]}
 ];
-function footballGrid(){let g=grids[Math.floor(Math.random()*grids.length)];window.grid=g;gridAnswers={};let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya jugado en ambos.')+'<div class="grid-clubs"><div></div>'+g.top.map(c=>'<b>'+c+'</b>').join('')+g.left.map((c,r)=>'<b>'+c+'</b>'+g.top.map((t,col)=>'<div class="grid-cell"><input id="cell'+(r*3+col)+'" placeholder="Jugador" autocomplete="off"></div>').join('')).join('')+'</div><p class="muted">Completa las nueve casillas. No repitas nombres.</p><button class="primary" onclick="checkGrid()">COMPROBAR</button><div id="gridResult"></div>';open(html);}
-function checkGrid(){let g=window.grid,correct=0;g.answers.forEach((a,i)=>{let v=$('cell'+i).value.trim().toLowerCase();if(v&&a.some(n=>n.toLowerCase()===v)){correct++;$('cell'+i).style.borderColor='#66e0a3';}else $('cell'+i).style.borderColor='#ff7676';});if(correct)award(correct*5);$('gridResult').innerHTML='<p class="feedback">'+correct+'/9 respuestas aceptadas · +'+correct*5+' puntos</p><button class="secondary" onclick="footballGrid()">Otra cuadrícula</button>';}
+function gridKey(value){return (value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function footballGrid(){
+ let g=grids[Math.floor(Math.random()*grids.length)];window.grid=g;gridAnswers={};
+ let html=header('🔲 FOOTBALL GRID','Cada casilla cruza el club de arriba con el de la izquierda. Escribe un jugador que haya jugado en ambos.')+
+ '<div class="grid-clubs"><div class="grid-corner"></div>'+g.top.map(c=>'<div class="grid-club-head" title="'+c+'">'+clubBadge(c)+'</div>').join('')+
+ g.left.map((c,r)=>'<div class="grid-club-side" title="'+c+'">'+clubBadge(c)+'</div>'+g.top.map((t,col)=>'<div class="grid-cell"><input id="cell'+(r*3+col)+'" placeholder="Jugador" autocomplete="off"></div>').join('')).join('')+
+ '</div><p class="muted">Completa las nueve casillas. No repitas nombres.</p><button class="primary" onclick="checkGrid()">COMPROBAR</button><div id="gridResult"></div>';open(html);
+}
+function checkGrid(){
+ let g=window.grid,correct=0,usedNames=new Set(),results=[];
+ g.answers.forEach((accepted,i)=>{
+  const input=$('cell'+i),raw=input.value.trim(),key=gridKey(raw);
+  const match=accepted.find(name=>gridKey(name)===key);
+  const duplicate=key&&usedNames.has(key);
+  if(key&&!duplicate)usedNames.add(key);
+  const ok=!!match&&!duplicate;
+  input.classList.toggle('grid-correct',ok);input.classList.toggle('grid-wrong',!ok);
+  input.disabled=true;
+  if(ok){correct++;results.push('<span class="grid-ok">✓ '+match+'</span>');}
+  else if(duplicate){results.push('<span class="grid-no">Repetido: '+raw+'</span>');}
+  else{results.push('<span class="grid-no">Respuesta aceptada: '+accepted.slice(0,4).join(', ')+(accepted.length>4?'…':'')+'</span>');}
+ });
+ if(correct)award(correct*5);
+ $('gridResult').innerHTML='<p class="feedback">'+correct+'/9 respuestas aceptadas · +'+correct*5+' puntos</p><div class="grid-review">'+results.map((r,i)=>'<div><b>Casilla '+(i+1)+':</b> '+r+'</div>').join('')+'</div><button class="secondary" onclick="footballGrid()">Otra cuadrícula</button>';
+}
 function wheel(){let tasks=['Nombra cinco campeones del mundo.','Menciona tres jugadores que hayan jugado en Barcelona y PSG.','Nombra cuatro estadios europeos.','Di cinco clubes de la Liga MX.','Menciona tres ganadores del Balón de Oro.','Nombra cuatro selecciones sudamericanas.'];open(header('🎡 RULETA DE RETOS','Desafío al azar')+'<div class="box big">🎡<h3>'+tasks[Math.floor(Math.random()*tasks.length)]+'</h3><button class="primary" onclick="wheel()">OTRO RETO</button><button class="secondary" onclick="award(5)">¡RETO COMPLETADO! +5</button></div>');}
 render();update();
