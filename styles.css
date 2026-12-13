@@ -19,3 +19,26 @@
 .answer-image{display:block;max-width:100%;width:auto;height:auto;max-height:280px;object-fit:contain;margin:14px auto;overflow:hidden}
 .panel img{max-width:100%;height:auto;object-fit:contain}
 @media(max-width:600px){.panel{padding:25px 15px}.wildcards{grid-template-columns:repeat(2,1fr)}.grid-clubs{gap:4px}.grid-clubs>b{font-size:9px;padding:5px}.grid-cell input{font-size:10px;padding:8px 2px}.levels{gap:5px}.level{padding:10px 4px;font-size:12px}}
+
+
+/* Feedback de respuestas, pistas legibles y paleta de juego */
+:root{--success:#18c978;--success-dark:#075b39;--error:#ff5964;--error-dark:#701e2b;--hint-bg:#152d24;--hint-border:#d6ff65}
+.panel{width:min(1120px,97vw)}
+.box{background:#101b16}
+.option{background:#17271f;border:2px solid #3b5747;color:#f5fff7;transition:background .18s,border-color .18s,transform .18s}
+.option:hover:not(:disabled){background:#234633;border-color:#b6ee70;transform:translateY(-1px)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct-answer{background:#087a49!important;border:2px solid #42f5a0!important;color:#fff!important;box-shadow:0 0 0 2px #42f5a044,0 0 22px #19d47b55}
+.option.wrong-answer{background:#842b38!important;border:2px solid #ff6876!important;color:#fff!important;box-shadow:0 0 0 2px #ff687644,0 0 20px #ff596455}
+.option.eliminated{opacity:.25!important;filter:grayscale(1)}
+.question-title{font-size:clamp(20px,3vw,27px);line-height:1.35;margin:20px 0}
+.hint-panel{display:none;margin-top:20px;padding:20px 22px;border-radius:15px;background:#142b22;border:2px solid var(--hint-border);color:#f5fff7;box-shadow:0 8px 28px #0006;font-size:18px;line-height:1.55}
+.hint-panel.visible{display:block;animation:hintIn .2s ease-out}
+.hint-panel strong{display:block;color:#e4ff78;font-size:17px;letter-spacing:.7px;margin-bottom:7px}
+.hint-panel p{margin:4px 0;font-size:18px;color:#fff}
+.wild-image{display:block;width:min(100%,360px);max-height:230px;object-fit:contain;margin:14px auto;border-radius:12px;background:#20392b;padding:12px}
+.success-feedback{color:#65ffad;background:#075b39;border:1px solid #2be58d;border-radius:12px;padding:13px 16px;font-size:19px}
+.error-feedback{color:#fff;background:#701e2b;border:1px solid #ff6876;border-radius:12px;padding:13px 16px;font-size:18px}
+.explanation{color:#e3eee7;background:#17271f;border-left:4px solid #a8e66a;padding:12px 15px;border-radius:7px;line-height:1.55}
+@keyframes hintIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.hint-panel{font-size:16px;padding:16px}.hint-panel p{font-size:16px}.panel{width:97vw}}
