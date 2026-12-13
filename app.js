@@ -287,7 +287,7 @@ const grids=[
   ['Luis Figo','Ronaldo Nazário','Michael Laudrup','Luis Enrique','Samuel Eto’o'],
   ['Xabi Alonso','Álvaro Arbeloa','Steve McManaman','Michael Owen'],
   ['Toni Kroos','David Alaba','James Rodríguez','Arjen Robben'],
-  ['Gerard Piqué','Zlatan Ibrahimović','Jordi Cruyff','Henrik Larsson'],
+  ['Luis Suárez','Javier Mascherano','Philippe Coutinho','Luis García'],
   ['Michael Owen','Paul Ince','Phil Chisnall'],
   ['Bastian Schweinsteiger','Owen Hargreaves'],
   ['Dani Alves','Arthur Melo','Miralem Pjanić','Gianluca Zambrotta','Lilian Thuram'],
