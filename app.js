@@ -240,7 +240,9 @@ function clubs(){
 function clubAnswer(n,c,photo){document.querySelectorAll('.club-answer').forEach(b=>{b.disabled=true;if(b.dataset.name===c)b.classList.add('correct-answer');else if(b.dataset.name===n)b.classList.add('wrong-answer');});if(n===c){award(15);playGameSound('correct');$('feedback').innerHTML='<p class="success-feedback">¡Correcto! +15 puntos</p>';}else{playGameSound('wrong');$('feedback').innerHTML='<p class="error-feedback">Incorrecto. La respuesta era '+c+'</p>';}$('reveal').innerHTML='<img class="answer-image" src="'+img(photo)+'" alt="'+c+'"><button class="primary" onclick="clubs()">Otro jugador</button>';}
 function guess(){
  const pool=players.filter(p=>p.tier===level);
- const p=pool[Math.floor(Math.random()*pool.length)],i=0;
+ if(used.filter(n=>pool.some(p=>p.name===n)).length>=pool.length)used=used.filter(n=>!pool.some(p=>p.name===n));
+ const available=pool.filter(p=>!used.includes(p.name));
+ const p=available[Math.floor(Math.random()*available.length)];used.push(p.name);const i=0;
  let clues=(level==='dificil'&&p.hardClues)?p.hardClues.slice():p.clues.slice().reverse();
  if(clues.length<3)clues=[...clues,'Ha defendido los colores de '+p.clubs.join(', ')+'.'];
  window.guessData={p,i,clues,images:0};
@@ -294,6 +296,7 @@ const grids=[
  ]}
 ];
 
+grids[0].level='facil';grids[1].level='medio';
 grids.push(
 {level:'facil',top:['Arsenal','Chelsea','Manchester United'],left:['Real Madrid','Barcelona','Juventus'],answers:[
  ['Mesut Özil','José Antonio Reyes'],['Thibaut Courtois','Eden Hazard','Ricardo Carvalho'],['Cristiano Ronaldo','David Beckham'],
