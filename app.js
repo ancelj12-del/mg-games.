@@ -555,9 +555,8 @@ function countryBadge(name){
  return '<img class="country-crest" src="https://crests.football-data.org/'+id+'.png" alt="" aria-hidden="true">';
 }
 function countryLineup(clubs){
- const slots=[];
- for(let i=0;i<11;i++)slots.push(clubs[i%clubs.length]);
- return slots;
+ const players=Array.from({length:11},(_,i)=>clubs[i%clubs.length]);
+ return [players.slice(0,1),players.slice(1,5),players.slice(5,8),players.slice(8,11)];
 }
 function countryGame(){
  const pool=countryRounds.filter(x=>x.level===level);
@@ -566,9 +565,11 @@ function countryGame(){
  const round=available[Math.floor(Math.random()*available.length)];
  usedCountryRounds.push(round.country+'|'+round.clubs.join('|'));
  window.countryState={round,answered:false};
- open(header('🗺️ ADIVINA EL PAÍS','Observa los escudos. Cada uno representa a un futbolista de esa nacionalidad.')+
- '<div class="box country-box"><div class="country-crests country-lineup">'+countryLineup(round.clubs).map((c,i)=>'<div class="country-crest-tile" title="Jugador '+(i+1)+'">'+countryBadge(c)+'</div>').join('')+'</div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="if(event.key===\'Enter\')countrySubmit()"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
+ const rows=countryLineup(round.clubs).slice().reverse().map((row,i)=>'<div class="nationality-line country-formation-line line-'+i+'">'+row.map(club=>'<span class="country-player">'+countryBadge(club)+'</span>').join('')+'</div>').join('');
+ open(header('🗺️ ADIVINA EL PAÍS','Observa los 11 escudos en la formación. ¿De qué país son los futbolistas?')+
+ '<div class="box country-box"><div class="nationality-pitch country-pitch"><div class="pitch-lines"></div><div class="nationality-formation country-formation">'+rows+'</div></div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="countryEnter(event)"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
 }
+function countryEnter(event){if(event.key==='Enter')countrySubmit();}
 function countrySubmit(){
  const st=window.countryState,input=$('countryGuess');if(!st||!input||st.answered)return;
  const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'').trim();
