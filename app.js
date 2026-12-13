@@ -39,6 +39,46 @@ players.push(
 {name:'Zlatan Ibrahimović',clubs:['Ajax','Juventus','Inter','Barcelona','Milan','Paris Saint-Germain'],clues:['Es sueco.','Jugó en varios gigantes europeos.','Pasó por Barcelona, Milan y PSG.'],hardClues:['Ganó ligas en Países Bajos, Italia, España y Francia.','Su chilena ante Inglaterra fue elegida Premio Puskás 2013.','Nunca ganó la Champions League.'],image:'Zlatan Ibrahimovic 2012.jpg'},
 {name:'Cesc Fàbregas',clubs:['Arsenal','Barcelona','Chelsea'],clues:['Es español.','Fue campeón del mundo en 2010.','Jugó en Arsenal, Barcelona y Chelsea.'],hardClues:['Fue capitán del Arsenal siendo muy joven.','Asistió a Iniesta en el gol de la final del Mundial 2010? No: su pase fue en la jugada previa de la prórroga.','Ganó la Premier League con Chelsea.'],image:'Cesc Fabregas 2015.jpg'}
 );
+
+players.push(
+{name:'Mohamed Salah',clubs:['Chelsea','Fiorentina','Roma','Liverpool'],clues:['Es egipcio.','Ha sido máximo goleador de la Premier League.','Es una de las grandes figuras históricas del Liverpool.'],hardClues:['Ganó la Champions 2019 con Liverpool.','Antes de Anfield jugó en Roma y Fiorentina.','Su primera etapa en Inglaterra fue con Chelsea.'],image:'Mohamed Salah 2018.jpg'},
+{name:'Sadio Mané',clubs:['Southampton','Liverpool','Bayern Múnich','Al Nassr'],clues:['Es senegalés.','Ganó la Champions con Liverpool.','Formó un tridente ofensivo con Salah y Firmino.'],hardClues:['Ganó la Copa Africana de Naciones 2021.','También jugó en Southampton y Bayern.','Fue finalista de la Champions con Liverpool en 2018.'],image:'Sadio Mane 2018.jpg'},
+{name:'Leroy Sané',clubs:['Schalke 04','Manchester City','Bayern Múnich'],clues:['Es alemán.','Es extremo zurdo.','Jugó en Manchester City y Bayern.'],hardClues:['Debutó profesionalmente con Schalke.','Ganó la Premier League con Pep Guardiola.','Su padre fue internacional senegalés.'],image:'Leroy Sane 2018.jpg'},
+{name:'Thiago Alcántara',clubs:['Barcelona','Bayern Múnich','Liverpool'],clues:['Es español.','Es mediocampista técnico.','Ganó la Champions con Bayern y Barcelona.'],hardClues:['Es hijo del exfutbolista Mazinho.','Fue campeón de Europa con Bayern en 2020.','También jugó en Liverpool.'],image:'Thiago Alcantara 2019.jpg'},
+{name:'Jesús Navas',clubs:['Sevilla','Manchester City'],clues:['Es español.','Es lateral y extremo por derecha.','Es una leyenda del Sevilla.'],hardClues:['Ganó la Eurocopa 2012 y la Nations League 2023.','Fue parte del Manchester City campeón de la Premier.','Ganó múltiples Europa League con Sevilla.'],image:'Jesus Navas 2018.jpg'},
+{name:'Pierre-Emerick Aubameyang',clubs:['Saint-Étienne','Borussia Dortmund','Arsenal','Barcelona','Chelsea','Marseille'],clues:['Es gabonés.','Es delantero veloz.','Fue goleador del Borussia Dortmund y Arsenal.'],hardClues:['Ganó la Bota de Oro de la Premier 2018-19.','Compartió vestuario con Messi en Barcelona.','También jugó en Chelsea y Marseille.'],image:'Pierre-Emerick Aubameyang 2019.jpg'},
+{name:'Dunga',clubs:['Fiorentina','Stuttgart','Júbilo Iwata'],clues:['Es brasileño.','Fue mediocampista defensivo y capitán.','Levantó la Copa del Mundo de 1994.'],hardClues:['Fue capitán de Brasil en Estados Unidos 1994.','Jugó en Fiorentina durante los años noventa.','Su nombre real es Carlos Caetano Bledorn Verri.'],image:'Dunga 2008.jpg'},
+{name:'Zé Roberto',clubs:['Bayern Múnich','Real Madrid','Bayer Leverkusen','Hamburger SV'],clues:['Es brasileño.','Jugó como lateral y mediocampista.','Pasó por Real Madrid y Bayern.'],hardClues:['Fue subcampeón de la Champions con Leverkusen en 2002.','También jugó en Hamburger SV.','Su carrera profesional se extendió hasta después de los 40 años.'],image:'Ze Roberto 2014.jpg'},
+{name:'Wesley Fofana',clubs:['Saint-Étienne','Leicester City','Chelsea'],clues:['Es francés.','Es defensa central.','Jugó en Leicester y Chelsea.'],hardClues:['Llegó a la Premier desde Saint-Étienne.','Ganó la FA Cup 2021 con Leicester.','Es defensor central y ha sufrido lesiones importantes en Inglaterra.'],image:'Wesley Fofana 2022.jpg'},
+{name:'Antoine Griezmann',clubs:['Real Sociedad','Atlético de Madrid','Barcelona'],clues:['Es francés.','Fue campeón del mundo en 2018.','Es una figura del Atlético de Madrid.'],hardClues:['Fue máximo goleador de la Euro 2016.','Jugó dos temporadas en Barcelona.','Comenzó su carrera española en Real Sociedad.'],image:'Antoine Griezmann 2018.jpg'},
+{name:'Kevin De Bruyne',clubs:['Chelsea','Werder Bremen','Wolfsburg','Manchester City'],clues:['Es belga.','Es mediocampista creativo.','Fue figura del Manchester City.'],hardClues:['Su paso por Chelsea fue breve.','Fue elegido mejor jugador de la Bundesliga con Wolfsburg.','Ganó múltiples Premier League con City.'],image:'Kevin De Bruyne 2018.jpg'},
+{name:'Eden Hazard',clubs:['Chelsea','Real Madrid','Lille'],clues:['Es belga.','Fue extremo y mediapunta.','Brilló en Chelsea antes de fichar por Real Madrid.'],hardClues:['Ganó la Europa League 2019 con Chelsea.','Fue campeón de Francia con Lille.','Se retiró del fútbol profesional en 2023.'],image:'Eden Hazard 2018.jpg'},
+{name:'N’Golo Kanté',clubs:['Leicester City','Chelsea','Al-Ittihad'],clues:['Es francés.','Es mediocampista recuperador.','Ganó la Premier con Leicester y Chelsea.'],hardClues:['Fue campeón del mundo en 2018.','Ganó la Champions 2021 con Chelsea.','Antes de Inglaterra jugó en Caen.'],image:'N Golo Kante 2018.jpg'},
+{name:'Marcelo',clubs:['Real Madrid','Olympiacos','Fluminense'],clues:['Es brasileño.','Fue lateral izquierdo.','Ganó varias Champions con Real Madrid.'],hardClues:['Fue capitán del Real Madrid.','Ganó la Copa Libertadores 2023 con Fluminense.','Su carrera europea comenzó en 2007.'],image:'Marcelo 2018.jpg'},
+{name:'Casemiro',clubs:['Real Madrid','Manchester United','Porto'],clues:['Es brasileño.','Es mediocampista defensivo.','Ganó cinco Champions con Real Madrid.'],hardClues:['Tuvo una cesión en Porto.','Formó un mediocampo histórico con Kroos y Modrić.','Llegó a Manchester United en 2022.'],image:'Casemiro 2018.jpg'},
+{name:'Gareth Bale',clubs:['Tottenham','Real Madrid','Los Angeles FC'],clues:['Es galés.','Fue extremo y delantero.','Ganó cinco Champions con Real Madrid.'],hardClues:['Marcó una chilena en la final de Champions 2018.','Regresó cedido a Tottenham en 2020.','Ganó la MLS Cup con Los Angeles FC.'],image:'Gareth Bale 2018.jpg'},
+{name:'Alexis Sánchez',clubs:['Barcelona','Arsenal','Manchester United','Inter','Marseille'],clues:['Es chileno.','Fue campeón de América en dos ocasiones.','Jugó en Arsenal, Barcelona e Inter.'],hardClues:['Ganó dos FA Cup con Arsenal.','Fue parte del Barcelona de Tito Vilanova.','También pasó por Manchester United y Marseille.'],image:'Alexis Sanchez 2017.jpg'},
+{name:'Radamel Falcao',clubs:['Porto','Atlético de Madrid','Monaco','Manchester United','Chelsea','Galatasaray'],clues:['Es colombiano.','Es delantero centro.','Fue campeón de Europa League con Porto y Atlético.'],hardClues:['Marcó dos goles en la final de Europa League 2012.','Jugó en Monaco y tuvo etapas en Manchester United y Chelsea.','Fue conocido como El Tigre.'],image:'Radamel Falcao 2018.jpg'},
+{name:'Edinson Cavani',clubs:['Napoli','Paris Saint-Germain','Manchester United','Valencia','Boca Juniors'],clues:['Es uruguayo.','Es delantero centro.','Fue goleador del PSG.'],hardClues:['Antes de París brilló en Napoli.','También jugó en Manchester United y Valencia.','Es uno de los máximos goleadores históricos de Uruguay.'],image:'Edinson Cavani 2018.jpg'},
+{name:'Javier Mascherano',clubs:['Liverpool','Barcelona','West Ham United'],clues:['Es argentino.','Jugó como mediocampista y defensa.','Ganó dos Champions con Barcelona.'],hardClues:['Llegó a Liverpool junto a su compatriota Tévez.','Fue central en el Barcelona de Guardiola.','Disputó cuatro Mundiales con Argentina.'],image:'Javier Mascherano 2018.jpg'},
+{name:'Gerard Piqué',clubs:['Manchester United','Barcelona'],clues:['Es español.','Fue defensa central.','Ganó el Mundial 2010 y la Euro 2012.'],hardClues:['Se formó en La Masia y pasó por Manchester United.','Marcó en la final del Mundial de Clubes 2009.','Se retiró en 2022.'],image:'Gerard Pique 2018.jpg'},
+{name:'David Silva',clubs:['Valencia','Manchester City','Real Sociedad'],clues:['Es español.','Es mediocampista zurdo.','Fue una figura del Manchester City.'],hardClues:['Ganó el Mundial 2010 y la Euro 2012.','Antes de City jugó en Valencia.','Terminó su carrera en Real Sociedad.'],image:'David Silva 2018.jpg'},
+{name:'Yaya Touré',clubs:['Barcelona','Manchester City','Monaco'],clues:['Es marfileño.','Fue mediocampista potente.','Ganó la Champions con Barcelona.'],hardClues:['Fue clave en el Manchester City campeón de 2012.','También jugó en Monaco.','Es hermano de Kolo Touré.'],image:'Yaya Toure 2013.jpg'},
+{name:'Juan Mata',clubs:['Valencia','Chelsea','Manchester United','Galatasaray'],clues:['Es español.','Es mediapunta zurdo.','Ganó la Champions con Chelsea.'],hardClues:['Fue campeón del mundo en 2010.','Ganó dos Europa League con clubes ingleses.','También jugó en Valencia y Galatasaray.'],image:'Juan Mata 2018.jpg'},
+{name:'Patrice Evra',clubs:['Manchester United','Juventus','Monaco'],clues:['Es francés.','Fue lateral izquierdo.','Jugó finales de Champions con Manchester United y Juventus.'],hardClues:['Ganó cinco Premier League.','Fue subcampeón de la Champions 2015 con Juventus.','Comenzó su carrera profesional en Italia.'],image:'Patrice Evra 2011.jpg'},
+{name:'Gianluigi Buffon',clubs:['Parma','Juventus','Paris Saint-Germain'],clues:['Es italiano.','Fue portero.','Es campeón del mundo en 2006.'],hardClues:['Ganó la Copa UEFA 1999 con Parma.','Jugó una temporada en PSG.','Disputó tres finales de Champions con Juventus.'],image:'Gianluigi Buffon 2018.jpg'},
+{name:'Hernán Crespo',clubs:['Parma','Inter','Milan','Chelsea'],clues:['Es argentino.','Fue delantero centro.','Jugó en Parma, Milan, Inter y Chelsea.'],hardClues:['Fue máximo goleador de la Champions 2002-03.','Anotó dos goles en la final de Champions 2005.','Ganó la Copa UEFA 1999 con Parma.'],image:'Hernan Crespo 2006.jpg'},
+{name:'Lilian Thuram',clubs:['Juventus','Barcelona','Parma'],clues:['Es francés.','Fue defensa central y lateral.','Ganó el Mundial 1998.'],hardClues:['Jugó en Parma y Juventus en Italia.','Terminó su carrera en Barcelona.','Es padre de Marcus y Khéphren Thuram.'],image:'Lilian Thuram 2008.jpg'},
+{name:'Arjen Robben',clubs:['Chelsea','Real Madrid','Bayern Múnich'],clues:['Es neerlandés.','Fue extremo derecho zurdo.','Marcó el gol de la final de Champions 2013.'],hardClues:['Jugó en Chelsea y Real Madrid antes de Bayern.','Fue subcampeón del Mundial 2010.','Su jugada característica era recortar hacia dentro y disparar.'],image:'Arjen Robben 2014.jpg'},
+{name:'Bastian Schweinsteiger',clubs:['Bayern Múnich','Manchester United'],clues:['Es alemán.','Fue mediocampista.','Ganó el Mundial 2014.'],hardClues:['Ganó la Champions 2013 con Bayern.','Pasó por Manchester United y Chicago Fire.','Comenzó como extremo antes de consolidarse en el centro del campo.'],image:'Bastian Schweinsteiger 2014.jpg'}
+);
+const playerTiers={
+facil:['Lionel Messi','Cristiano Ronaldo','Neymar Jr.','Kylian Mbappé','Erling Haaland','Mohamed Salah','Sadio Mané','Antoine Griezmann','Kevin De Bruyne','Sergio Ramos','Luis Suárez','Andrés Iniesta','Karim Benzema','Gareth Bale','Marcelo','Casemiro'],
+medio:['Ángel Di María','Leroy Sané','Thiago Alcántara','Jesús Navas','Pierre-Emerick Aubameyang','Eden Hazard','N’Golo Kanté','Alexis Sánchez','Radamel Falcao','Edinson Cavani','David Silva','Juan Mata','Yaya Touré','Zlatan Ibrahimović','Luka Modrić','Wayne Rooney','Didier Drogba','Cesc Fàbregas','Gerard Piqué','Javier Mascherano','Thierry Henry','David Villa','Andrea Pirlo','Kaká'],
+dificil:['Dunga','Zé Roberto','Wesley Fofana','Patrice Evra','Gianluigi Buffon','Hernán Crespo','Lilian Thuram','Arjen Robben','Bastian Schweinsteiger','Zinedine Zidane','Ronaldo Nazário','Luis Figo','Samuel Eto’o','Ronaldinho']
+};
+players.forEach(p=>{p.tier=Object.keys(playerTiers).find(t=>playerTiers[t].includes(p.name))||'medio';});
+
 const clubIds={'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
 function clubBadge(name){const id=clubIds[name];return id?'<img class="club-badge" src="https://crests.football-data.org/'+id+'.png" alt="'+name+'" title="'+name+'" onerror="this.replaceWith(document.createTextNode(\''+name+'\'))">':'<span class="club-chip">'+name+'</span>';}
 let usedClubPlayers=[];
@@ -115,14 +155,14 @@ const fifaQuestions=[
 ];
 const markerExtra=[
  ['¿En qué año se jugó la final del Mundial entre España y Países Bajos?',['2006','2010','2014','2018'],1,'La final se disputó en 2010.'],
- ['¿Quién marcó el segundo gol del Inter en la semifinal de vuelta contra Barcelona en 2010?',['Diego Milito','Goran Pandev','Wesley Sneijder','Maicon'],0,'Milito marcó el gol del Inter en la ida; en la vuelta no anotó el Inter.'],
+ ['¿Quién marcó el segundo gol del Inter en la ida de semifinales ante Barcelona en 2010?',['Diego Milito','Goran Pandev','Wesley Sneijder','Maicon'],3,'Maicon anotó el segundo gol del Inter en la victoria 3-1 de la ida.'],
  ['¿Qué equipo ganó la final de Champions 2005 tras remontar ante Milan?',['Liverpool','Chelsea','Porto','Barcelona'],0,'Liverpool remontó y ganó en penales en Estambul.'],
  ['¿En qué año ocurrió el 6-1 del Barcelona al PSG?',['2015','2016','2017','2018'],2,'La remontada ocurrió en marzo de 2017.'],
  ['¿Quién anotó el gol decisivo en la final de Champions 1999?',['Teddy Sheringham','Ole Gunnar Solskjær','David Beckham','Ryan Giggs'],1,'Solskjær marcó el gol de la victoria del Manchester United.'],
  ['¿Qué año ganó Tigres su primer título de Liga MX en la era de torneos cortos?',['2011','2013','2015','2017'],0,'Tigres ganó el Apertura 2011.'],
  ['¿Contra qué equipo ganó Tigres la final del Clausura 2023?',['América','Chivas','Pachuca','Monterrey'],1,'Tigres remontó ante Chivas y ganó el título.'],
  ['¿Quién anotó el gol del empate de Tigres en la final de vuelta del Clausura 2023?',['André-Pierre Gignac','Sebastián Córdova','Guido Pizarro','Fernando Gorriarán'],1,'Córdova marcó el empate que llevó el partido a la prórroga.'],
- ['¿Quién marcó el gol del título de Tigres en la final del Clausura 2023?',['Guido Pizarro','Nahuel Guzmán','Fernando Gorriarán','André-Pierre Gignac'],2,'Gorriarán anotó el gol que puso el 3-2 en la prórroga.'],
+ ['¿Quién marcó el gol del título de Tigres en la final del Clausura 2023?',['Guido Pizarro','Nahuel Guzmán','Fernando Gorriarán','André-Pierre Gignac'],0,'Guido Pizarro anotó el 3-2 definitivo en la prórroga ante Chivas.'],
  ['¿En qué año se jugó la final de Champions 2012 entre Chelsea y Bayern?',['2010','2011','2012','2013'],2,'La final se jugó en mayo de 2012.'],
  ['¿Qué equipo ganó el Mundial de Clubes 2023?',['Fluminense','Manchester City','Real Madrid','Al Ahly'],1,'Manchester City venció a Fluminense en la final.'],
  ['¿En qué año se disputó el famoso 7-1 de Alemania a Brasil?',['2010','2012','2014','2018'],2,'Ocurrió en la semifinal del Mundial 2014.'],
@@ -146,16 +186,27 @@ function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];
 function askQuestions(bank){if(index>=bank.length){award(score*10);open(header('¡RONDA TERMINADA!','Dificultad '+level)+'<div class="box big">🏆<h2>'+score+'/15</h2><p>'+score*10+' puntos</p><button class="primary" onclick="start(current)">Volver a jugar</button></div>');return;}const q=bank[index];window.activeBank=bank;window.activeQuestion=q;open(header('Pregunta '+(index+1)+' de '+bank.length+' · '+level,'Comodines: 2 pistas · 2 imágenes · 2 ayudas 50/50')+'<div class="box"><div class="bar"><span>⚽ '+(current==='fifa'?'QUÉ TANTO SABES DE FIFA':current==='marker'?'¿RECUERDAS EL MARCADOR?':'TRIVIA FUTBOLERA')+'</span><span>⭐ '+score+' correctas</span></div><h3 class="question-title">'+q[0]+'</h3><div class="options">'+q[1].map((o,i)=>'<button class="option" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="wildcards"><button onclick="wild(\'pista\')">💡 Pista ×2</button><button onclick="wild(\'50/50\')">✂️ 50/50 ×2</button><button onclick="wild(\'imagen\')">🖼️ Imagen extra ×2</button></div><div id="hint" class="hint-panel" aria-live="polite"></div><div id="feedback"></div></div>');}
 function questionHint(q){
  const t=(q[0]||'').toLowerCase();
- if(t.includes('¿de qué país'))return 'Ubica al futbolista por la selección nacional con la que se le identifica internacionalmente.';
- if(t.includes('¿qué club juega'))return 'Recuerda la ciudad y el estadio mencionados; piensa en el equipo local, no en su rival.';
- if(t.includes('¿en qué año'))return 'Sitúa el torneo en su época: recuerda primero la edición y después el año de la final.';
- if(t.includes('¿quién')||t.includes('¿quien'))return 'Recuerda qué jugador tuvo el papel decisivo en ese partido o torneo.';
- if(t.includes('¿contra quién')||t.includes('¿contra quien'))return 'Piensa en el rival que llegó desde el otro lado del cuadro.';
- if(t.includes('¿cuántos')||t.includes('¿cuantos'))return 'Fíjate en la regla aplicada a los jugadores dentro del terreno de juego, no en los suplentes.';
- if(t.includes('selección')||t.includes('seleccion'))return 'Recuerda quién levantó el trofeo, no el país anfitrión ni el subcampeón.';
- if(t.includes('club')||t.includes('equipo'))return 'Relaciona el apodo, estadio o competición mencionada con la historia de los clubes.';
- return 'Vuelve a leer el torneo, la temporada y el protagonista. La clave está en el contexto futbolístico.';
+ const choices=q[1]||[];
+ const answer=choices[q[2]]||'';
+ if(t.includes('mundial')&&t.includes('año'))return 'Ubica primero la edición de la Copa del Mundo: revisa si corresponde a una etapa anterior o posterior a 2010.';
+ if(t.includes('champions')&&t.includes('final'))return 'Piensa en la temporada europea indicada y recuerda qué equipos llegaron al partido decisivo.';
+ if(t.includes('¿quién')||t.includes('¿quien')){
+  if(t.includes('gol'))return 'No confundas al goleador del partido con quien dio la asistencia o decidió la tanda de penales.';
+  if(t.includes('entren'))return 'Recuerda quién estaba en el banquillo durante esa temporada, no el entrenador actual del club.';
+  if(t.includes('máximo')||t.includes('maximo'))return 'La clave es el rendimiento individual dentro de esa competición concreta.';
+  return 'Identifica primero el torneo y el momento exacto que menciona la pregunta; después piensa en el protagonista de ese episodio.';
+ }
+ if(t.includes('¿qué selección')||t.includes('¿que seleccion'))return 'Piensa en la selección que completó el recorrido del torneo y ganó el partido decisivo, no en la anfitriona.';
+ if(t.includes('¿de qué país')||t.includes('¿de que pais'))return 'Recuerda la nacionalidad deportiva del jugador y la selección que representa.';
+ if(t.includes('¿qué club')||t.includes('¿que club'))return 'Relaciona el estadio, apodo o temporada con el club que lo utiliza como local.';
+ if(t.includes('¿contra quién')||t.includes('¿contra quien'))return 'Reconstruye el cruce desde la perspectiva del equipo mencionado: ¿qué rival tenía enfrente en esa ronda?';
+ if(t.includes('¿cuántos')||t.includes('¿cuantos'))return 'Cuenta únicamente a los futbolistas que están participando dentro del terreno de juego.';
+ if(t.includes('fifa')||t.includes('fc '))return 'Sitúa la característica en la época de la saga: compara las ediciones inmediatamente anteriores y posteriores.';
+ if(t.includes('tigres'))return 'Recuerda la liguilla y la serie de la final de ese torneo; distingue los goles del tiempo regular de los de la prórroga.';
+ if(t.includes('leicester'))return 'Piensa en la temporada de la gran sorpresa inglesa y no confundas el año natural con la temporada de liga.';
+ return 'Fíjate en el torneo, la temporada y el dato concreto que pregunta el enunciado. Descarta las opciones que pertenecen a otra edición o ronda.';
 }
+
 function wild(type){
  const hint=$('hint');if(!hint)return;
  if(wildcards[type]<=0){hint.classList.add('visible');hint.innerHTML='<strong>COMODÍN AGOTADO</strong><p>Ya utilizaste tus dos oportunidades de este tipo.</p>';return;}
@@ -178,20 +229,22 @@ function answerQ(i){const q=window.activeQuestion;const buttons=[...document.que
 function playGameSound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=window.mgAudio||(window.mgAudio=new C());if(ctx.state==='suspended')ctx.resume();const now=ctx.currentTime;const notes=kind==='correct'?[660,880]:kind==='wrong'?[220,165]:[520];notes.forEach((hz,i)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type=kind==='wrong'?'triangle':'sine';osc.frequency.setValueAtTime(hz,now+i*.11);gain.gain.setValueAtTime(.0001,now+i*.11);gain.gain.exponentialRampToValueAtTime(kind==='click'?.045:.075,now+i*.11+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.11);osc.stop(now+i*.11+.18);});}catch(e){}}
 document.addEventListener('click',function(e){const b=e.target.closest('button,.card');if(b&&!b.disabled)playGameSound('click');},{passive:true});
 function clubs(){
- if(usedClubPlayers.length>=players.length)usedClubPlayers=[];
- const available=players.filter(p=>!usedClubPlayers.includes(p.name));
+ const pool=players.filter(p=>p.tier===level);
+ if(usedClubPlayers.filter(n=>pool.some(p=>p.name===n)).length>=pool.length)usedClubPlayers=usedClubPlayers.filter(n=>!pool.some(p=>p.name===n));
+ const available=pool.filter(p=>!usedClubPlayers.includes(p.name));
  const p=available[Math.floor(Math.random()*available.length)];usedClubPlayers.push(p.name);
- const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ const opts=[p.name,...pool.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
  window.clubData={p,hints:0,images:0};const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
  open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · Descubre al jugador siguiendo su trayectoria.')+'<div class="box"><div class="club-logos club-timeline">'+trail+'</div><div class="options">'+opts.map(n=>'<button class="option player-mode-option club-answer" data-name="'+n+'" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel"></div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function clubAnswer(n,c,photo){document.querySelectorAll('.club-answer').forEach(b=>{b.disabled=true;if(b.dataset.name===c)b.classList.add('correct-answer');else if(b.dataset.name===n)b.classList.add('wrong-answer');});if(n===c){award(15);playGameSound('correct');$('feedback').innerHTML='<p class="success-feedback">¡Correcto! +15 puntos</p>';}else{playGameSound('wrong');$('feedback').innerHTML='<p class="error-feedback">Incorrecto. La respuesta era '+c+'</p>';}$('reveal').innerHTML='<img class="answer-image" src="'+img(photo)+'" alt="'+c+'"><button class="primary" onclick="clubs()">Otro jugador</button>';}
 function guess(){
- let p=players[Math.floor(Math.random()*players.length)],i=0;
+ const pool=players.filter(p=>p.tier===level);
+ const p=pool[Math.floor(Math.random()*pool.length)],i=0;
  let clues=(level==='dificil'&&p.hardClues)?p.hardClues.slice():p.clues.slice().reverse();
  if(clues.length<3)clues=[...clues,'Ha defendido los colores de '+p.clubs.join(', ')+'.'];
  window.guessData={p,i,clues,images:0};
- const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ const opts=[p.name,...pool.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
  open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Las pistas empiezan por su trayectoria, no solo su nacionalidad.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="options">'+opts.map(n=>'<button class="option player-mode-option guess-answer" data-name="'+n+'" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel"></div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function nextHint(){let s=window.guessData;if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];const p=document.querySelector('.clue-progress');if(p)p.textContent='Pista '+(s.i+1)+' de '+s.clues.length;}
@@ -262,8 +315,8 @@ function nationalityGame(){
  const distractors=nationalityTeams.filter(t=>t.name!==team.name).sort(()=>Math.random()-.5).slice(0,5);
  const options=[team,...distractors].sort(()=>Math.random()-.5);
  window.nationalityState={team,options,hints:0,image:0,fifty:2,answered:false};
- const rows=team.rows.map((row,i)=>'<div class="nationality-line line-'+i+'">'+row.map(flag=>'<span class="nation-flag">'+flag+'</span>').join('')+'</div>').join('');
- open(header('🌍 ADIVINA EL CLUB','Temporada 2026-27 · Formación '+team.formation)+(level==='dificil'?'':'<p class="muted league-label">Liga: '+team.league+'</p>')+
+ const rows=team.rows.slice().reverse().map((row,i)=>'<div class="nationality-line line-'+i+'">'+row.map(flag=>'<span class="nation-flag">'+flag+'</span>').join('')+'</div>').join('');
+ open(header('🌍 ADIVINA EL CLUB','Formación representativa · '+team.formation)+(level==='dificil'?'':'<p class="muted league-label">Liga: '+team.league+'</p>')+
  '<div class="nationality-pitch"><div class="pitch-lines"></div><div class="nationality-formation">'+rows+'</div></div>'+
  '<div class="nationality-options">'+options.map(t=>'<button class="option nationality-option" data-name="'+t.name+'" onclick="nationalityAnswer(\''+t.name+'\')">'+t.name+'</button>').join('')+'</div>'+
  '<div class="wildcards nationality-wild"><button id="nhint" onclick="nationalityHint()">💡 Pista ×2</button><button id="n5050" onclick="nationality5050()">✂️ 50/50 ×2</button><button id="nimage" onclick="nationalityImage()">🖼️ Imagen ×2</button></div><div id="nationalityClue" class="hint-panel"></div><div id="nationalityFeedback"></div>');
