@@ -504,7 +504,19 @@ const countryRounds=[{"level":"facil","country":"México","players":[{"name":"Jo
 const countryAliases={'espana':'España','holanda':'Países Bajos','estados unidos':'Estados Unidos','usa':'Estados Unidos','corea':'Corea del Sur','republica democratica del congo':'RD del Congo','rd congo':'RD del Congo'};
 let usedCountryRounds=[];
 function countryBadge(name){
- const id=clubIds[name];
+ const aliases={
+ 'fc barcelona':'Barcelona','fc bayern munchen':'Bayern Múnich','bayern munchen':'Bayern Múnich','bayern munich':'Bayern Múnich',
+ 'atletico de madrid':'Atlético de Madrid','arsenal fc':'Arsenal','liverpool fc':'Liverpool','chelsea fc':'Chelsea','manchester city fc':'Manchester City','manchester united fc':'Manchester United',
+ 'paris saint germain':'Paris Saint-Germain','paris saint-germain fc':'Paris Saint-Germain','juventus fc':'Juventus','ac milan':'Milan','ac milan fc':'Milan','fc internazionale milano':'Inter','inter milan':'Inter',
+ 'tottenham hotspur fc':'Tottenham','bayer 04 leverkusen':'Bayer Leverkusen','olympique marseille':'Marseille','olympique de marseille':'Marseille','olympique lyonnais':'Lyon','as monaco':'Monaco',
+ 'sl benfica':'Benfica','fc porto':'Porto','sporting cp':'Sporting CP','afc ajax':'Ajax','psv eindhoven':'PSV','real betis':'Real Betis','crystal palace fc':'Crystal Palace','west ham united fc':'West Ham',
+ 'newcastle united fc':'Newcastle','wolverhampton wanderers fc':'Wolves','brighton and hove albion fc':'Brighton','nottingham forest fc':'Nottingham Forest','aston villa fc':'Aston Villa','fulham fc':'Fulham','everton fc':'Everton','leicester city fc':'Leicester City',
+ 'lille osc':'Lille','as roma':'Roma','ssc napoli':'Napoli','atalanta bergamo':'Atalanta','valencia cf':'Valencia','sevilla fc':'Sevilla','villarreal cf':'Villarreal'
+ };
+ const key=(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\\s+/g,' ').trim();
+ const canonical=aliases[key]||name;
+ const extra={'Bayer Leverkusen':3,'Lyon':523,'PSV':674,'Crystal Palace':354,'West Ham':563,'Newcastle':67,'Wolves':76,'Girona':298,'Real Betis':90,'Real Sociedad':92,'Villarreal':94,'Osasuna':79,'Espanyol':80,'Getafe':82,'Mallorca':89,'Alaves':263,'Rayo Vallecano':87,'Celta Vigo':558,'RB Leipzig':721,'Stuttgart':10,'Eintracht Frankfurt':19,'Wolfsburg':11,'Freiburg':17,'Hoffenheim':2,'Borussia Monchengladbach':18,'Mainz':15,'Werder Bremen':12,'Augsburg':16,'Union Berlin':28,'Lazio':110,'Bologna':103,'Fiorentina':99,'Genoa':107,'Torino':586,'Parma':112,'Nice':522,'Rennes':529,'Lens':546,'Strasbourg':576,'Nantes':543,'Toulouse':511};
+ const id=clubIds[canonical]||extra[canonical];
  if(!id)return '<span class="country-crest-fallback">⚽</span>';
  return '<img class="country-crest" src="https://crests.football-data.org/'+id+'.png" alt="" aria-hidden="true">';
 }
