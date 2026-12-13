@@ -4,24 +4,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a16"><title>MG GAMES | Minijuegos de fútbol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900;1000&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46c3153">
+<link rel="stylesheet" href="styles.css?v=mgfix2">
 </head>
 <body>
 <header class="top"><a class="logo" href="#">⚽ MG <span>GAMES</span></a><nav><a href="#games">Minijuegos</a><a href="#about">Cómo jugar</a></nav><button class="score" onclick="showRecords()">🏆 <b id="total">0</b> pts</button></header>
 <main>
 <section class="hero"><div><p class="eyebrow">EL ESTADIO DE LOS RETOS FUTBOLEROS</p><h1>DEMUESTRA QUE<br><em>ERES DE PRIMERA</em></h1><p class="lead">Trivia, leyendas, clubes y desafíos. Pon a prueba lo que sabes del fútbol y reta a tus amigos.</p><button class="cta" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">⚽ ENTRAR A LA CANCHA</button><button class="ghost" onclick="showRecords()">🏆 Mis récords</button><div class="stats"><b>07 <small>MINIJUEGOS</small></b><b>3 <small>DIFICULTADES</small></b><b>∞ <small>RETOS</small></b></div></div><div class="hero-ball"><div class="sticker">¡GOOOL!</div><div class="ball">⚽</div><div class="sticker second">MODO<br>LEYENDA</div></div></section>
 <section class="modes"><div>🎯 <b>JUEGA SOLO</b><small>Supera tu récord personal</small></div><div>👥 <b>RETA A TUS AMIGOS</b><small>Dos jugadores por turnos</small></div><div>🔥 <b>VIVE EL FÚTBOL</b><small>Preguntas y retos para fans</small></div></section>
-<section id="games" class="games"><div class="heading"><div><p class="eyebrow">ELIGE TU PARTIDO</p><h2>LA ZONA DE <em>JUEGOS</em></h2></div><div class="filters"><button class="selected" onclick="filter('all',this)">Todos</button><button onclick="filter('quiz',this)">🧠 Preguntas</button><button onclick="filter('fun',this)">⚡ Retos</button></div></div><div id="grid" class="grid">
+<section id="games" class="games"><div class="heading"><div><p class="eyebrow">ELIGE TU PARTIDO</p><h2>LA ZONA DE <em>JUEGOS</em></h2></div><div class="filters"><button class="selected" onclick="filter('all',this)">Todos</button><button onclick="filter('quiz',this)">🧠 Preguntas</button></div></div><div id="grid" class="grid">
 <article class="card" onclick="start('guess')"><div class="ico">🕵️</div><div class="tag">🧠 PREGUNTAS</div><h3>Adivina al jugador</h3><p>Descubre al futbolista con pistas.</p><button type="button">VER JUEGO →</button></article>
 <article class="card" onclick="start('clubs')"><div class="ico">🧩</div><div class="tag">🧠 PREGUNTAS</div><h3>Adivina por sus clubes</h3><p>Identifica al jugador por su trayectoria.</p><button type="button">VER JUEGO →</button></article>
 <article class="card" onclick="start('trivia')"><div class="ico">🧠</div><div class="tag">🧠 PREGUNTAS</div><h3>Trivia futbolera</h3><p>Historia, clubes, selecciones y jugadores.</p><button type="button">VER JUEGO →</button></article>
 <article class="card" onclick="start('marker')"><div class="ico">🏟️</div><div class="tag">🧠 PREGUNTAS</div><h3>¿Recuerdas el marcador?</h3><p>Años, resultados, goleadores y partidos históricos.</p><button type="button">VER JUEGO →</button></article>
 <article class="card" onclick="start('fifa')"><div class="ico">🎮</div><div class="tag">🧠 PREGUNTAS</div><h3>Qué tanto sabes de FIFA</h3><p>De FIFA 15 a EA SPORTS FC 26: cartas, TOTY y modos.</p><button type="button">VER JUEGO →</button></article>
 <article class="card" onclick="start('grid')"><div class="ico">🔲</div><div class="tag">🧠 PREGUNTAS</div><h3>Football Grid</h3><p>Completa la cuadrícula con jugadores que compartieron clubes.</p><button type="button">VER JUEGO →</button></article>
-<article class="card" onclick="start('wheel')"><div class="ico">🎡</div><div class="tag">⚡ RETOS</div><h3>Ruleta de retos</h3><p>Desafíos futboleros al azar.</p><button type="button">VER JUEGO →</button></article>
+<article class="card" onclick="start('nationality')"><div class="ico">🌍</div><div class="tag">🧠 PREGUNTAS</div><h3>Adivina el club por sus nacionalidades</h3><p>Identifica al equipo por las 11 banderas y su formación.</p><button type="button">VER JUEGO →</button></article>
 </div></section>
 <section id="about" class="about"><div>🏟️</div><section><p class="eyebrow">REGLAS DEL ESTADIO</p><h2>JUEGA. APRENDE. COMPITE.</h2><p>Elige un minijuego, responde y suma puntos. En el modo 1v1 pueden competir dos personas desde el mismo dispositivo. ¡Que ruede el balón!</p></section><b>¿LISTO?<br>¡VAMOS!</b></section>
 </main><footer>⚽ MG <span>GAMES</span><small>El punto de encuentro de los fans del fútbol · Proyecto independiente</small></footer>
 <div id="modal" class="modal hidden"><div class="panel"><button class="x" onclick="closeGame()">✕</button><div id="content"></div></div></div><div id="toast" class="toast"></div>
-<script src="app.js?v=63c1fa1"></script>
+<script src="app.js?v=mgfix2"></script>
 </body></html>
