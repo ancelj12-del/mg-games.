@@ -111,7 +111,7 @@ function relatedPlayerOptions(p){
 function specificPlayerClues(p,others=[]){
  const source=(p.hardClues&&p.hardClues.length)?p.hardClues:p.clues;
  const sharedClubs=p.clubs.filter(c=>others.some(n=>{const x=players.find(z=>z.name===n);return x&&x.clubs.includes(c);}));
- const clubNames=[...new Set([...p.clubs,...sharedClubs])].sort((a,b)=>b.length-a.length);
+ const clubNames=[...new Set(sharedClubs)].sort((a,b)=>b.length-a.length);
  return source.slice().sort((a,b)=>{
   const score=t=>clubNames.reduce((n,c)=>n+(t.toLowerCase().includes(c.toLowerCase())?3:0),0)+(t.length<55?1:0);
   return score(a)-score(b);
