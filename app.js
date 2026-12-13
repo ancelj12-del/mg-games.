@@ -501,7 +501,7 @@ function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\
 
 
 const countryRounds=[
- {level:'facil',country:'España',clubs:['Athletic Club','Paris Saint-Germain','Manchester City']},
+ {level:'facil',country:'España',players:[{name:'Unai Simón',club:'Athletic Club'},{name:'Pedri',club:'Barcelona'},{name:'Lamine Yamal',club:'Barcelona'},{name:'Dani Olmo',club:'Barcelona'},{name:'Ferran Torres',club:'Barcelona'},{name:'Gavi',club:'Barcelona'},{name:'Fermín López',club:'Barcelona'},{name:'Pau Cubarsí',club:'Barcelona'},{name:'Alejandro Balde',club:'Barcelona'},{name:'Eric García',club:'Barcelona'},{name:'Fabián Ruiz',club:'Paris Saint-Germain'}]},
  {level:'facil',country:'Portugal',clubs:['Manchester United','Manchester City','Al Nassr']},
  {level:'facil',country:'Argentina',clubs:['Inter Miami','Atlético de Madrid','Roma']},
  {level:'facil',country:'Brasil',clubs:['Real Madrid','Barcelona','Manchester United']},
@@ -554,18 +554,18 @@ function countryBadge(name){
  if(!id)return '<span class="country-crest-fallback">⚽</span>';
  return '<img class="country-crest" src="https://crests.football-data.org/'+id+'.png" alt="" aria-hidden="true">';
 }
-function countryLineup(clubs){
- const players=Array.from({length:11},(_,i)=>clubs[i%clubs.length]);
+function countryLineup(players){
  return [players.slice(0,1),players.slice(1,5),players.slice(5,8),players.slice(8,11)];
 }
 function countryGame(){
- const pool=countryRounds.filter(x=>x.level===level);
- let available=pool.filter(x=>!usedCountryRounds.includes(x.country+'|'+x.clubs.join('|')));
- if(!available.length){usedCountryRounds=usedCountryRounds.filter(k=>!pool.some(x=>k===x.country+'|'+x.clubs.join('|')));available=pool;}
+ const pool=countryRounds.filter(x=>x.level===level&&Array.isArray(x.players)&&x.players.length===11);
+ if(!pool.length){open(header('🗺️ ADIVINA EL PAÍS','Estamos preparando alineaciones reales de 11 futbolistas para esta dificultad. No mostraremos escudos repetidos para rellenar.'));return;}
+ let available=pool.filter(x=>!usedCountryRounds.includes(x.country+'|'+x.players.map(p=>p.name+'@'+p.club).join('|')));
+ if(!available.length){usedCountryRounds=usedCountryRounds.filter(k=>!pool.some(x=>k===x.country+'|'+x.players.map(p=>p.name+'@'+p.club).join('|')));available=pool;}
  const round=available[Math.floor(Math.random()*available.length)];
- usedCountryRounds.push(round.country+'|'+round.clubs.join('|'));
+ usedCountryRounds.push(round.country+'|'+round.players.map(p=>p.name+'@'+p.club).join('|'));
  window.countryState={round,answered:false};
- const rows=countryLineup(round.clubs).slice().reverse().map((row,i)=>'<div class="nationality-line country-formation-line line-'+i+'">'+row.map(club=>'<span class="country-player">'+countryBadge(club)+'</span>').join('')+'</div>').join('');
+ const rows=countryLineup(round.players).slice().reverse().map((row,i)=>'<div class="nationality-line country-formation-line line-'+i+'">'+row.map(player=>'<span class="country-player">'+countryBadge(player.club)+'</span>').join('')+'</div>').join('');
  open(header('🗺️ ADIVINA EL PAÍS','Observa los 11 escudos en la formación. ¿De qué país son los futbolistas?')+
  '<div class="box country-box"><div class="nationality-pitch country-pitch"><div class="pitch-lines"></div><div class="nationality-formation country-formation">'+rows+'</div></div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="countryEnter(event)"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
 }
