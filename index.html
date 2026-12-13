@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a16"><title>MG GAMES | Minijuegos de fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900;1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="#">⚽ MG <span>GAMES</span></a><nav><a href="#games">Minijuegos</a><a href="#about">Cómo jugar</a></nav><button class="score" onclick="showRecords()">🏆 <b id="total">0</b> pts</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow">EL ESTADIO DE LOS RETOS FUTBOLEROS</p><h1>DEMUESTRA QUE<br><em>ERES DE PRIMERA</em></h1><p class="lead">Trivia, leyendas, clubes y desafíos. Pon a prueba lo que sabes del fútbol y reta a tus amigos.</p><button class="cta" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">⚽ ENTRAR A LA CANCHA</button><button class="ghost" onclick="showRecords()">🏆 Mis récords</button><div class="stats"><b>08 <small>MINIJUEGOS</small></b><b>1v1 <small>POR TURNOS</small></b><b>∞ <small>RETOS</small></b></div></div><div class="hero-ball"><div class="sticker">¡GOOOL!</div><div class="ball">⚽</div><div class="sticker second">MODO<br>LEYENDA</div></div></section>
+<section class="modes"><div>🎯 <b>JUEGA SOLO</b><small>Supera tu récord personal</small></div><div>👥 <b>RETA A TUS AMIGOS</b><small>Dos jugadores por turnos</small></div><div>🔥 <b>VIVE EL FÚTBOL</b><small>Preguntas y retos para fans</small></div></section>
+<section id="games" class="games"><div class="heading"><div><p class="eyebrow">ELIGE TU PARTIDO</p><h2>LA ZONA DE <em>JUEGOS</em></h2></div><div class="filters"><button class="selected" onclick="filter('all',this)">Todos</button><button onclick="filter('quiz',this)">🧠 Preguntas</button><button onclick="filter('fun',this)">⚡ Retos</button></div></div><div id="grid" class="grid"></div></section>
+<section id="about" class="about"><div>🏟️</div><section><p class="eyebrow">REGLAS DEL ESTADIO</p><h2>JUEGA. APRENDE. COMPITE.</h2><p>Elige un minijuego, responde y suma puntos. En el modo 1v1 pueden competir dos personas desde el mismo dispositivo. ¡Que ruede el balón!</p></section><b>¿LISTO?<br>¡VAMOS!</b></section>
+</main><footer>⚽ MG <span>GAMES</span><small>El punto de encuentro de los fans del fútbol · Proyecto independiente</small></footer>
+<div id="modal" class="modal hidden"><div class="panel"><button class="x" onclick="closeGame()">✕</button><div id="content"></div></div></div><div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
