@@ -144,9 +144,9 @@ const fifaQuestions=[
  ['¿En qué FIFA debutó Volta Football?',['FIFA 19','FIFA 20','FIFA 21','FIFA 22'],1,'Volta debutó en FIFA 20.'],
  ['¿En qué FIFA llegó el modo carrera de Alex Hunter?',['FIFA 16','FIFA 17','FIFA 18','FIFA 19'],1,'The Journey debutó en FIFA 17.'],
  ['¿Qué edición incluyó por primera vez fútbol femenino de selecciones?',['FIFA 14','FIFA 16','FIFA 18','FIFA 20'],1,'FIFA 16 incorporó selecciones nacionales femeninas.'],
- ['¿Cuál fue la edición de 2020?',['FIFA 19','FIFA 20','FIFA 21','FIFA 22'],1,'FIFA 20 se lanzó en 2019.'],
- ['¿Qué edición salió en 2021?',['FIFA 20','FIFA 21','FIFA 22','FIFA 23'],1,'FIFA 21 fue la entrega de esa temporada.'],
- ['¿Qué edición salió en 2022?',['FIFA 21','FIFA 22','FIFA 23','FC 24'],1,'FIFA 22 se lanzó en 2021, para la temporada 2021-22.'],
+ ['¿Qué edición llevó el número 20?',['FIFA 19','FIFA 20','FIFA 21','FIFA 22'],1,'FIFA 20 corresponde a la entrega numerada como 20.'],
+ ['¿Qué edición corresponde a la temporada 2020-21?',['FIFA 20','FIFA 21','FIFA 22','FIFA 23'],1,'FIFA 21 fue la entrega asociada a la temporada 2020-21.'],
+ ['¿Qué edición se lanzó en 2022?',['FIFA 21','FIFA 22','FIFA 23','FC 24'],2,'FIFA 23 se lanzó en septiembre de 2022.'],
  ['¿Qué edición tuvo a Mbappé como figura de portada?',['FIFA 18','FIFA 19','FIFA 21','FIFA 23'],2,'Mbappé fue portada global de FIFA 21.'],
  ['¿Qué edición tuvo a Jude Bellingham en portada estándar?',['FIFA 23','FC 24','FC 25','FC 26'],2,'Bellingham fue una de las figuras de portada de FC 25.'],
  ['¿Cómo se llama el modo de cartas de Ultimate Team?',['MyClub','Ultimate Team','Dream Team','Pro Clubs'],1,'Ultimate Team permite crear plantillas con cartas.'],
@@ -170,6 +170,44 @@ const markerExtra=[
  ['¿Qué año ganó el Leicester la Premier League?',['2015','2016','2017','2018'],1,'La temporada histórica fue 2015-16.'],
  ['¿En qué año se jugó la final de Champions 2023 entre City e Inter?',['2021','2022','2023','2024'],2,'La final se jugó en Estambul en 2023.']
 ];
+const fifaPools={
+facil:[
+ ['¿Qué modo permite crear un equipo con cartas de futbolistas?',['Modo Carrera','Ultimate Team','Clubes Pro','Volta'],1,'Ultimate Team permite armar plantillas con artículos de jugadores.'],
+ ['¿Qué son las Squad Battles en Ultimate Team?',['Partidos contra la IA','Torneos solo cooperativos','Partidos de clubes reales','Entrenamientos'],0,'Squad Battles se juega contra plantillas controladas por la inteligencia artificial.'],
+ ['¿Qué tipo de partidos ofrece Division Rivals?',['Partidos en línea por divisiones','Solo partidos contra la IA','Torneos de selecciones','Partidos de entrenamiento'],0,'Rivals enfrenta a usuarios en línea dentro de una estructura de divisiones.'],
+ ['¿Qué haces en FUT Draft?',['Eliges una plantilla entre selecciones aleatorias','Creas un estadio','Editas las reglas','Juegas una temporada completa'],0,'Draft propone elecciones de jugadores para construir una plantilla temporal.'],
+ ['¿Qué significan las siglas SBC en Ultimate Team?',['Squad Building Challenges','Season Best Cards','Special Ball Control','Stadium Bonus Cup'],0,'Los desafíos de creación de plantillas piden entregar cartas bajo ciertos requisitos.'],
+ ['¿Para qué sirven los sobres o packs?',['Obtener artículos aleatorios','Cambiar el nombre del club','Elegir el estadio rival','Aumentar la duración del partido'],0,'Los sobres contienen artículos aleatorios de Ultimate Team.'],
+ ['¿Qué representa una carta de jugador cedido?',['Un jugador disponible por partidos limitados','Un jugador que se queda para siempre','Un entrenador','Un artículo de estadio'],0,'Las cartas cedidas permiten usar al futbolista durante un número limitado de partidos.'],
+ ['¿Qué suele indicar una carta TOTW?',['Rendimiento destacado de la semana','Un jugador retirado','Una carta de portero únicamente','Un artículo de estadio'],0,'TOTW reúne futbolistas destacados por sus actuaciones recientes.'],
+ ['¿Qué es una Evolución en Ultimate Team?',['Mejorar una carta elegible cumpliendo objetivos','Vender todo el club','Cambiar el estadio','Reiniciar la cuenta'],0,'Las Evoluciones permiten mejorar cartas que cumplen requisitos específicos.'],
+ ['¿Qué aporta un estilo de química a una carta?',['Modifica atributos concretos','Cambia la nacionalidad real','Cambia el club histórico','Añade partidos al calendario'],0,'Los estilos de química potencian determinados atributos del futbolista.'],
+ ['¿Qué ocurre cuando un jugador recibe tarjeta roja?',['Es expulsado del partido','Recibe un gol automático','Puede seguir jugando','Se convierte en capitán'],0,'La tarjeta roja implica expulsión y el equipo continúa con un jugador menos.'],
+ ['¿Qué representa la química de plantilla?',['La conexión entre los futbolistas y sus posiciones','La edad media del equipo','El número de estadios','La velocidad de conexión'],0,'La química refleja cómo encajan los jugadores según sus vínculos y posiciones.'],
+ ['¿Qué tipo de modo es Clubes Pro?',['Un equipo creado por usuarios con avatares','Un torneo de selecciones','Un modo de cartas','Una campaña individual histórica'],0,'Clubes permite jugar en línea con un Pro creado por cada usuario.'],
+ ['¿Qué se busca completar en los objetivos de Ultimate Team?',['Tareas para obtener recompensas','La tabla de una liga real','Un modo historia','Una copa de selecciones'],0,'Los objetivos proponen metas que entregan recompensas al completarse.'],
+ ['¿Qué significa que una carta sea intransferible?',['No se puede vender en el mercado','Tiene duración ilimitada','No puede jugar partidos','Solo sirve como entrenador'],0,'Una carta intransferible no puede ponerse a la venta en el mercado.']
+],
+medio:fifaQuestions,
+dificil:[
+ ['¿En qué entrega debutó Ultimate Team como contenido descargable?',['FIFA 08','FIFA 09','FIFA 10','FIFA 11'],1,'Ultimate Team apareció inicialmente como contenido descargable de FIFA 09.'],
+ ['¿Qué entrega incorporó por primera vez los Skill Games?',['FIFA 11','FIFA 12','FIFA 13','FIFA 14'],2,'Los Skill Games llegaron con FIFA 13.'],
+ ['¿Qué motor gráfico se estrenó en FIFA 14 para PS4 y Xbox One?',['Frostbite','Ignite','Unreal Engine','Impact Engine'],1,'Ignite Engine se estrenó en la versión de nueva generación de FIFA 14.'],
+ ['¿En qué edición llegó Frostbite a la saga principal de FIFA?',['FIFA 15','FIFA 16','FIFA 17','FIFA 18'],2,'FIFA 17 incorporó Frostbite en las plataformas compatibles.'],
+ ['¿Cómo llegó el contenido del Mundial de Rusia 2018 a FIFA 18?',['Como actualización gratuita','Como juego independiente obligatorio','Como expansión de pago','No se incluyó'],0,'EA publicó una actualización gratuita del Mundial para FIFA 18.'],
+ ['¿Qué edición incorporó oficialmente la UEFA Champions League a la saga tras el cambio de licencias?',['FIFA 17','FIFA 18','FIFA 19','FIFA 20'],2,'FIFA 19 incorporó las competiciones UEFA con licencia oficial.'],
+ ['¿Qué tecnología debutó en FIFA 22 para las consolas de nueva generación?',['HyperMotion','Frostbite 2','Ignite','Impact Engine 2'],0,'HyperMotion debutó en FIFA 22 para PS5 y Xbox Series X|S.'],
+ ['¿Qué novedad de juego en línea se estrenó en FIFA 23?',['Cross-play entre plataformas compatibles','Juego cruzado con cualquier generación','Modo carrera cooperativo','Eliminación de Ultimate Team'],0,'FIFA 23 introdujo juego cruzado entre plataformas de la misma generación compatible.'],
+ ['¿Qué incorporó FC 24 por primera vez en Ultimate Team?',['Futbolistas mujeres en FUT','Selecciones nacionales femeninas por primera vez','Modo The Journey','Volta Football'],0,'FC 24 integró futbolistas de fútbol femenino en Ultimate Team.'],
+ ['¿Qué tecnología dio nombre a una de las novedades de captura de FC 24?',['HyperMotionV','Ignite Motion','Frostbite Live','Impact Capture'],0,'HyperMotionV utilizó datos volumétricos para representar movimientos del fútbol.'],
+ ['¿Qué modo de juego nuevo destacó en EA SPORTS FC 25?',['Rush','The Journey','Volta','Street Legends'],0,'Rush presentó partidos reducidos de cinco contra cinco.'],
+ ['¿En qué edición debutó el modo historia de Alex Hunter?',['FIFA 16','FIFA 17','FIFA 18','FIFA 19'],1,'The Journey debutó en FIFA 17.'],
+ ['¿Qué motor introdujo FIFA 12 para mejorar las colisiones entre futbolistas?',['Impact Engine','Frostbite','Ignite','HyperMotion'],0,'Impact Engine fue una de las principales novedades técnicas de FIFA 12.'],
+ ['¿Qué edición añadió selecciones nacionales femeninas por primera vez?',['FIFA 14','FIFA 15','FIFA 16','FIFA 17'],2,'FIFA 16 incluyó por primera vez selecciones femeninas nacionales.'],
+ ['¿En qué entrega debutó el fútbol callejero Volta?',['FIFA 18','FIFA 19','FIFA 20','FIFA 21'],2,'Volta Football llegó con FIFA 20.']
+]
+};
+
 const fifaYears=['FIFA 15','FIFA 16','FIFA 17','FIFA 18','FIFA 19','FIFA 20','FIFA 21','FIFA 22','FIFA 23','FC 24','FC 25','FC 26'];
 function update(){ $('total').textContent=points;localStorage.mgPts=points; }
 function award(n){points+=n;update();}
@@ -182,7 +220,7 @@ function showRecords(){open(header('🏆 TUS RÉCORDS','Tu progreso en MG GAMES'
 function start(id){current=id;const g=games.find(x=>x[0]===id);if(!g)return;open(header(g[1]+' '+g[2],g[3])+'<div class="box"><h3>¿Cómo se juega?</h3><p class="muted">'+description(id)+'</p><h3>Comodines · 6 por partida</h3><p class="muted">💡 Pista: ofrece una ayuda sin revelar la respuesta · ✂️ 50/50: elimina dos opciones · 🖼️ Imagen extra: muestra una imagen relacionada. Cada tipo se puede usar dos veces.</p><h3>Elige dificultad</h3><div class="levels"><button class="level selected" onclick="chooseLevel(\'facil\',this)">Fácil</button><button class="level" onclick="chooseLevel(\'medio\',this)">Medio</button><button class="level" onclick="chooseLevel(\'dificil\',this)">Difícil</button></div><button class="primary" onclick="begin()">JUGAR AHORA ⚽</button></div>');}
 function description(id){return ({trivia:'Responde preguntas de fútbol sobre clubes, selecciones, jugadores y torneos.',marker:'Responde sobre partidos: año, marcador, goleadores, estadio y competición. Algunas preguntas son de memoria futbolera.',fifa:'Pon a prueba tu memoria de FIFA 15 a FC 26: ediciones, portadas, modos y cartas especiales.',grid:'Completa las nueve casillas. Cada casilla cruza dos clubes: escribe un jugador que haya pertenecido a ambos. No repitas jugadores en la misma cuadrícula.',clubs:'Observa los escudos y la trayectoria de clubes del jugador y elige su nombre.',guess:'Lee pistas progresivas e identifica al futbolista antes de revelar todas.',nationality:'Observa las 11 banderas distribuidas en la formación del equipo. Adivina el club; en difícil recibirás pistas históricas y de futbolistas reconocidos.'})[id]||'Completa el reto y suma puntos.';}
 function chooseLevel(l,b){level=l;document.querySelectorAll('.level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}
-function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();let bank=current==='fifa'?fifaQuestions:current==='marker'?pools[level].concat(markerExtra):pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
+function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();let bank=current==='fifa'?fifaPools[level]:current==='marker'?pools[level].concat(markerExtra):pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
 function askQuestions(bank){if(index>=bank.length){award(score*10);open(header('¡RONDA TERMINADA!','Dificultad '+level)+'<div class="box big">🏆<h2>'+score+'/15</h2><p>'+score*10+' puntos</p><button class="primary" onclick="start(current)">Volver a jugar</button></div>');return;}const q=bank[index];window.activeBank=bank;window.activeQuestion=q;open(header('Pregunta '+(index+1)+' de '+bank.length+' · '+level,'Comodines: 2 pistas · 2 imágenes · 2 ayudas 50/50')+'<div class="box"><div class="bar"><span>⚽ '+(current==='fifa'?'QUÉ TANTO SABES DE FIFA':current==='marker'?'¿RECUERDAS EL MARCADOR?':'TRIVIA FUTBOLERA')+'</span><span>⭐ '+score+' correctas</span></div><h3 class="question-title">'+q[0]+'</h3><div class="options">'+q[1].map((o,i)=>'<button class="option" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="wildcards"><button onclick="wild(\'pista\')">💡 Pista ×2</button><button onclick="wild(\'50/50\')">✂️ 50/50 ×2</button><button onclick="wild(\'imagen\')">🖼️ Imagen extra ×2</button></div><div id="hint" class="hint-panel" aria-live="polite"></div><div id="feedback"></div></div>');}
 function questionHint(q){
  const t=(q[0]||'').toLowerCase();
