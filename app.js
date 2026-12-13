@@ -182,8 +182,8 @@ function clubs(){
  const available=players.filter(p=>!usedClubPlayers.includes(p.name));
  const p=available[Math.floor(Math.random()*available.length)];usedClubPlayers.push(p.name);
  const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
- const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
- open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · Descubre al jugador siguiendo su trayectoria.')+'<div class="box"><div class="club-logos club-timeline">'+trail+'</div><div class="options">'+opts.map(n=>'<button class="option club-answer" data-name="'+n+'" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
+ window.clubData={p,hints:0,images:0};const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
+ open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · Descubre al jugador siguiendo su trayectoria.')+'<div class="box"><div class="club-logos club-timeline">'+trail+'</div><div class="options">'+opts.map(n=>'<button class="option club-answer" data-name="'+n+'" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel"></div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function clubAnswer(n,c,photo){document.querySelectorAll('.club-answer').forEach(b=>{b.disabled=true;if(b.dataset.name===c)b.classList.add('correct-answer');else if(b.dataset.name===n)b.classList.add('wrong-answer');});if(n===c){award(15);playGameSound('correct');$('feedback').innerHTML='<p class="success-feedback">¡Correcto! +15 puntos</p>';}else{playGameSound('wrong');$('feedback').innerHTML='<p class="error-feedback">Incorrecto. La respuesta era '+c+'</p>';}$('reveal').innerHTML='<img class="answer-image" src="'+img(photo)+'" alt="'+c+'"><button class="primary" onclick="clubs()">Otro jugador</button>';}
 function guess(){
@@ -192,9 +192,29 @@ function guess(){
  if(clues.length<3)clues=[...clues,'Ha defendido los colores de '+p.clubs.join(', ')+'.'];
  window.guessData={p,i,clues};
  const opts=[p.name,...players.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
- open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Las pistas empiezan por su trayectoria, no solo su nacionalidad.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="options">'+opts.map(n=>'<button class="option guess-answer" data-name="'+n+'" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
+ open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Las pistas empiezan por su trayectoria, no solo su nacionalidad.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="options">'+opts.map(n=>'<button class="option guess-answer" data-name="'+n+'" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel"></div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function nextHint(){let s=window.guessData;if(s.i<s.clues.length-1)s.i++;$('clue').textContent=s.clues[s.i];const p=document.querySelector('.clue-progress');if(p)p.textContent='Pista '+(s.i+1)+' de '+s.clues.length;}
+function playerWild(type){
+ const hint=$('playerHint');if(!hint)return;
+ if(wildcards[type]<=0){hint.classList.add('visible');hint.innerHTML='<strong>COMODÍN AGOTADO</strong><p>Ya utilizaste tus dos usos de este tipo.</p>';return;}
+ wildcards[type]--;
+ const id=type==='pista'?'pm-pista':type==='50/50'?'pm-half':'pm-image';
+ const b=$(id);if(b){b.textContent=(type==='pista'?'💡 Pista':type==='50/50'?'✂️ 50/50':'🖼️ Imagen')+' ×'+wildcards[type];b.disabled=wildcards[type]===0;}
+ hint.classList.add('visible');
+ const st=current==='guess'?window.guessData:window.clubData,p=st.p;
+ if(type==='pista'){
+  if(current==='guess'){nextHint();hint.innerHTML='<strong>💡 PISTA EXTRA</strong><p>'+st.clues[st.i]+'</p>';}
+  else{const clue=p.clues[Math.min(st.hints,p.clues.length-1)];st.hints++;hint.innerHTML='<strong>💡 PISTA EXTRA</strong><p>'+clue+'</p>';}
+ }else if(type==='50/50'){
+  const bs=[...document.querySelectorAll('.player-mode-option')],wrong=bs.filter(x=>x.dataset.name!==p.name&&!x.disabled).sort(()=>Math.random()-.5).slice(0,2);
+  wrong.forEach(x=>{x.disabled=true;x.classList.add('eliminated');});
+  hint.innerHTML='<strong>✂️ 50/50</strong><p>Se eliminaron dos opciones incorrectas.</p>';
+ }else{
+  const clubs=p.clubs||[],club=clubs[st.images%clubs.length];st.images++;
+  hint.innerHTML='<strong>🖼️ IMAGEN EXTRA</strong><div class="wild-club-image">'+clubBadge(club)+'</div><p>Uno de los clubes de la trayectoria del jugador.</p>';
+ }
+}
 function guessAnswer(n){let p=window.guessData.p;document.querySelectorAll('.guess-answer').forEach(b=>{b.disabled=true;if(b.dataset.name===p.name)b.classList.add('correct-answer');else if(b.dataset.name===n)b.classList.add('wrong-answer');});if(n===p.name){award(20);playGameSound('correct');$('feedback').innerHTML='<p class="success-feedback">¡Lo adivinaste! +20 puntos</p>';}else{playGameSound('wrong');$('feedback').innerHTML='<p class="error-feedback">Incorrecto. Era '+p.name+'</p>';}$('reveal').innerHTML='<img class="answer-image" src="'+img(p.image)+'" alt="'+p.name+'"><button class="primary" onclick="guess()">Siguiente jugador</button>';}
 const grids=[
  {top:['Barcelona','Real Madrid','Juventus'],left:['Paris Saint-Germain','Liverpool','Bayern Múnich'],answers:[
