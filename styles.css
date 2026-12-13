@@ -78,3 +78,5 @@
 .league-label{text-align:center;margin:0}
 .wildcards button:disabled,.nationality-wild button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:650px){.nationality-pitch{min-height:400px;padding:24px 10px}.nationality-formation{min-height:345px;gap:12px}.nation-flag{width:44px;height:44px;font-size:25px;border-width:2px}.nationality-options{grid-template-columns:1fr}.nationality-wild{grid-template-columns:1fr}.nationality-line{gap:4px}}
+
+.image-fallback{display:grid;place-items:center;width:min(100%,360px);min-height:150px;margin:14px auto;padding:24px;border:1px dashed #82b99a;border-radius:14px;background:#17271f;color:#d9f6e4;font-weight:900;text-align:center}
