@@ -167,3 +167,16 @@ footer{background:#080d18;color:#f4f7ff}
 .nationality-entry input{background:#0b1729;border-color:#3d5475}
 @media(max-width:850px){.hero{padding:54px 24px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero h1{font-size:43px}.grid{grid-template-columns:1fr}.card{min-height:185px}.grid-clubs{grid-template-columns:48px repeat(3,minmax(0,1fr))}.grid-club-head small,.grid-club-side small{font-size:7px}}
+
+
+/* Nuevo reto: adivina el país usando únicamente escudos */
+.country-box{max-width:760px;margin:0 auto}
+.country-crests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:center;justify-items:center;margin:26px auto 30px;max-width:570px}
+.country-crest-tile{width:100%;min-height:142px;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#1b2d43,#101d2e);border:1px solid #3b5270;border-radius:18px}
+.country-crest{width:min(100%,112px);height:104px;object-fit:contain;filter:drop-shadow(0 7px 12px #0008)}
+.country-crest-fallback{font-size:48px}
+.country-entry{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.country-entry label{grid-column:1/-1;font-weight:900;font-size:18px}
+.country-entry input{width:100%;min-width:0;background:#0b1729;border:1px solid #3d5475;color:#fff;border-radius:12px;padding:15px;font:inherit}
+.country-entry button{white-space:nowrap}
+@media(max-width:560px){.country-crests{gap:9px;margin:18px auto 22px}.country-crest-tile{min-height:105px;padding:10px;border-radius:13px}.country-crest{height:76px}.country-entry{grid-template-columns:1fr}.country-entry label{grid-column:auto}.country-entry button{width:100%}}
