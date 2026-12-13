@@ -201,10 +201,10 @@ dificil:[
  ['¿Qué incorporó FC 24 por primera vez en Ultimate Team?',['Futbolistas mujeres en FUT','Selecciones nacionales femeninas por primera vez','Modo The Journey','Volta Football'],0,'FC 24 integró futbolistas de fútbol femenino en Ultimate Team.'],
  ['¿Qué tecnología dio nombre a una de las novedades de captura de FC 24?',['HyperMotionV','Ignite Motion','Frostbite Live','Impact Capture'],0,'HyperMotionV utilizó datos volumétricos para representar movimientos del fútbol.'],
  ['¿Qué modo de juego nuevo destacó en EA SPORTS FC 25?',['Rush','The Journey','Volta','Street Legends'],0,'Rush presentó partidos reducidos de cinco contra cinco.'],
- ['¿En qué edición debutó el modo historia de Alex Hunter?',['FIFA 16','FIFA 17','FIFA 18','FIFA 19'],1,'The Journey debutó en FIFA 17.'],
+ ['¿Qué novedad de Carrera llegó en FIFA 22?',['Crear un club','Jugar como árbitro','Dirigir selecciones juveniles','Editar estadios rivales'],0,'FIFA 22 permitió crear un club propio dentro del modo Carrera.'],
  ['¿Qué motor introdujo FIFA 12 para mejorar las colisiones entre futbolistas?',['Impact Engine','Frostbite','Ignite','HyperMotion'],0,'Impact Engine fue una de las principales novedades técnicas de FIFA 12.'],
- ['¿Qué edición añadió selecciones nacionales femeninas por primera vez?',['FIFA 14','FIFA 15','FIFA 16','FIFA 17'],2,'FIFA 16 incluyó por primera vez selecciones femeninas nacionales.'],
- ['¿En qué entrega debutó el fútbol callejero Volta?',['FIFA 18','FIFA 19','FIFA 20','FIFA 21'],2,'Volta Football llegó con FIFA 20.']
+ ['¿Qué modo nuevo de cartas llegó a Ultimate Team en FC 24?',['Evoluciones','The Journey','Volta','FUT Draft'],0,'Las Evoluciones permiten mejorar cartas elegibles al completar objetivos.'],
+ ['¿Cómo se llama el sistema táctico renovado de FC 25?',['FC IQ','HyperMotionV','Frostbite','Volta IQ'],0,'FC IQ conecta roles de futbolistas, tácticas y comportamiento colectivo.']
 ]
 };
 
