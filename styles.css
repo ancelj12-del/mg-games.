@@ -80,3 +80,39 @@
 @media(max-width:650px){.nationality-pitch{min-height:400px;padding:24px 10px}.nationality-formation{min-height:345px;gap:12px}.nation-flag{width:44px;height:44px;font-size:25px;border-width:2px}.nationality-options{grid-template-columns:1fr}.nationality-wild{grid-template-columns:1fr}.nationality-line{gap:4px}}
 
 .image-fallback{display:grid;place-items:center;width:min(100%,360px);min-height:150px;margin:14px auto;padding:24px;border:1px dashed #82b99a;border-radius:14px;background:#17271f;color:#d9f6e4;font-weight:900;text-align:center}
+
+/* Ajuste de encuadre: pistas siempre visibles antes del reto */
+.panel{max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+.panel .box{min-width:0}
+.nationality-box{padding:16px}
+.nationality-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.nationality-tools button{min-width:0;padding:11px 7px;font-size:13px}
+.nationality-box .hint-panel{margin:8px 0 12px;padding:13px 16px;font-size:16px}
+.nationality-pitch{min-height:0;height:clamp(285px,42vh,390px);max-width:820px;margin:12px auto;padding:18px 18px}
+.nationality-formation{min-height:0;height:100%;gap:10px}
+.nationality-line{gap:8px}
+.nation-flag{width:clamp(42px,5.2vw,56px);height:clamp(42px,5.2vw,56px);font-size:clamp(23px,3vw,30px)}
+.nationality-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.nationality-options .option{min-height:48px;padding:9px 10px;font-size:13px;justify-content:center;text-align:center}
+.nationality-box .explanation{margin-top:10px}
+#nationalityFeedback{margin-top:10px}
+#nationalityClue img{max-height:110px}
+#hint.visible,#playerHint.visible{margin:8px 0 12px}
+@media(max-width:650px){
+ .panel{max-height:94dvh;padding:18px 12px}
+ .nationality-box{padding:10px}
+ .nationality-pitch{height:clamp(230px,34vh,310px);padding:13px 8px;margin:8px auto}
+ .nationality-formation{gap:8px}
+ .nationality-line{gap:3px}
+ .nation-flag{width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px);font-size:22px}
+ .nationality-tools{gap:5px}
+ .nationality-tools button{font-size:11px;padding:10px 3px}
+ .nationality-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .nationality-options .option{font-size:12px;min-height:43px}
+ .wildcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:720px){
+ .nationality-pitch{height:260px}
+ .nationality-formation{gap:6px}
+ .nation-flag{width:40px;height:40px;font-size:22px}
+}
