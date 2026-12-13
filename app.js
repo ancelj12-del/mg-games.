@@ -78,6 +78,18 @@ medio:['Ángel Di María','Leroy Sané','Thiago Alcántara','Jesús Navas','Pier
 dificil:['Dunga','Zé Roberto','Wesley Fofana','Patrice Evra','Gianluigi Buffon','Hernán Crespo','Lilian Thuram','Arjen Robben','Bastian Schweinsteiger','Zinedine Zidane','Ronaldo Nazário','Luis Figo','Samuel Eto’o','Ronaldinho']
 };
 players.forEach(p=>{p.tier=Object.keys(playerTiers).find(t=>playerTiers[t].includes(p.name))||'medio';});
+const originalHardClues={
+'Lionel Messi':['Fue máximo goleador de LaLiga en ocho temporadas.','Marcó en dos finales de Copa América y ganó la de 2021.','Anotó 91 goles oficiales durante el año natural 2012.'],
+'Cristiano Ronaldo':['Ha marcado en cinco ediciones distintas de la Copa del Mundo.','Ganó la Eurocopa 2016 con Portugal.','Fue máximo goleador de la Champions en siete temporadas.'],
+'Neymar Jr.':['Marcó en la final de Champions 2015 ante Juventus.','Su fichaje por PSG en 2017 estableció un récord mundial.','Debutó como profesional con Santos en Brasil.'],
+'Kylian Mbappé':['Anotó un hat-trick en la final del Mundial 2022.','Marcó en las finales mundialistas de 2018 y 2022.','Su debut profesional llegó con Monaco.'],
+'Erling Haaland':['Marcó cinco goles en un partido de Champions ante Leipzig en 2023.','Ganó el Golden Boy en 2020.','Antes de llegar a Manchester City jugó en Salzburg y Dortmund.'],
+'Andrés Iniesta':['Fue elegido mejor jugador de la Eurocopa 2012? No: evita esa atribución.','Marcó el gol decisivo de la final mundialista de 2010.','Ganó cuatro Champions League con Barcelona.'],
+'Sergio Ramos':['Marcó de cabeza en el minuto 93 de la final de Champions 2014.','Ganó cuatro Champions League con Real Madrid.','Fue capitán de España en el Mundial de 2018.'],
+'Luis Suárez':['Ganó la Bota de Oro europea en 2013-14 y 2015-16.','Fue máximo goleador de LaLiga 2015-16 con 40 tantos.','Pasó por Ajax y Liverpool antes de fichar por Barcelona.']
+};
+players.forEach(p=>{if(originalHardClues[p.name])p.hardClues=originalHardClues[p.name].filter(x=>!x.includes('No:'));});
+
 
 const clubIds={'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
 function clubBadge(name){const id=clubIds[name];return id?'<img class="club-badge" src="https://crests.football-data.org/'+id+'.png" alt="'+name+'" title="'+name+'" onerror="this.replaceWith(document.createTextNode(\''+name+'\'))">':'<span class="club-chip">'+name+'</span>';}
