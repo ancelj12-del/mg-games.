@@ -92,7 +92,7 @@ const originalHardClues={
 players.forEach(p=>{if(originalHardClues[p.name])p.hardClues=originalHardClues[p.name].filter(x=>!x.includes('No:'));});
 
 
-const clubIds={'Athletic Club':77,'Atlético de Madrid':78,'Atalanta':102,'Brighton':397,'Leicester City': 338,'Porto':503,'Benfica':1903,'Marseille':516,'Nottingham Forest':351,'Aston Villa':58,'Lille':521,'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
+const clubIds={'Athletic Club':77,'Atlético de Madrid':78,'Atalanta':102,'Brighton':397,'Leicester City':338,'Porto':503,'Benfica':1903,'Marseille':516,'Nottingham Forest':351,'Aston Villa':58,'Lille':521,'Brentford':402,'Fulham':63,'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
 function clubBadge(name){const id=clubIds[name];return id?'<img class="club-badge" src="https://crests.football-data.org/'+id+'.png" alt="'+name+'" title="'+name+'" onerror="this.replaceWith(document.createTextNode(\''+name+'\'))">':'<span class="club-chip">'+name+'</span>';}
 let usedClubPlayers=[];
 function relatedPlayerOptions(p){
@@ -529,23 +529,23 @@ const countryRounds=[
  {level:'medio',country:'Austria',clubs:['Bayern Múnich','Real Madrid','Borussia Dortmund']},
  {level:'medio',country:'Ghana',clubs:['Barcelona','Arsenal','Chelsea']},
  {level:'medio',country:'Camerún',clubs:['Manchester United','Inter','Napoli']},
- {level:'medio',country:'Argelia',clubs:['Manchester City','Milan','Roma']},
+ {level:'medio',country:'Argelia',clubs:['Manchester City','Milan','Napoli']},
  {level:'medio',country:'Colombia',clubs:['Liverpool','Juventus','Porto']},
- {level:'dificil',country:'Georgia',clubs:['Napoli','Paris Saint-Germain','Bayern Múnich']},
+ {level:'dificil',country:'Georgia',clubs:['Napoli','Paris Saint-Germain','Valencia']},
  {level:'dificil',country:'Ucrania',clubs:['Real Madrid','Chelsea','Arsenal']},
  {level:'dificil',country:'Ecuador',clubs:['Chelsea','Brighton','Paris Saint-Germain']},
  {level:'dificil',country:'Nigeria',clubs:['Atalanta','Napoli','Leicester City']},
  {level:'dificil',country:'Costa Rica',clubs:['Real Madrid','Paris Saint-Germain','Nottingham Forest']},
  {level:'dificil',country:'Japón',clubs:['Liverpool','Arsenal','Monaco']},
- {level:'dificil',country:'Australia',clubs:['Tottenham','Roma','Manchester City']},
+ {level:'dificil',country:'Australia',clubs:['Liverpool','Everton','Brighton']},
  {level:'dificil',country:'Chile',clubs:['Inter','Barcelona','Arsenal']},
- {level:'dificil',country:'Paraguay',clubs:['Roma','Milan','Benfica']},
+ {level:'dificil',country:'Paraguay',clubs:['Benfica','Borussia Dortmund','Bayern Múnich']},
  {level:'dificil',country:'Turquía',clubs:['Inter','Real Madrid','Juventus']},
  {level:'dificil',country:'Mali',clubs:['Tottenham','Salzburg','Sevilla']},
- {level:'dificil',country:'RD del Congo',clubs:['Manchester United','Marseille','Everton']},
+ {level:'dificil',country:'RD del Congo',clubs:['Marseille','Everton','Brentford']},
  {level:'dificil',country:'Irán',clubs:['Porto','Roma','Inter']},
- {level:'dificil',country:'Jamaica',clubs:['Chelsea','Leicester City','Aston Villa']},
- {level:'dificil',country:'Gales',clubs:['Real Madrid','Tottenham','Bayern Múnich']}
+ {level:'dificil',country:'Jamaica',clubs:['Fulham','Leicester City','Aston Villa']},
+ {level:'dificil',country:'Gales',clubs:['Real Madrid','Tottenham','Arsenal']}
 ];
 const countryAliases={'espana':'España','holanda':'Países Bajos','estados unidos':'Estados Unidos','usa':'Estados Unidos','corea':'Corea del Sur','republica democratica del congo':'RD del Congo','rd congo':'RD del Congo'};
 let usedCountryRounds=[];
