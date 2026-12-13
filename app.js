@@ -208,6 +208,60 @@ dificil:[
 ]
 };
 
+const markerPools={
+facil:[
+ ['¿Cómo terminó la final del Mundial 2022 entre Argentina y Francia?',['2-1','3-3','4-2','1-0'],1,'Argentina y Francia empataron 3-3 tras la prórroga; Argentina ganó en penales.'],
+ ['¿Cuál fue el marcador de la final del Mundial 2018?',['4-2','3-1','2-0','1-1'],0,'Francia venció 4-2 a Croacia en Moscú.'],
+ ['¿Qué resultado tuvo la final del Mundial 2014?',['1-0','2-1','0-0','3-1'],0,'Alemania venció 1-0 a Argentina con gol de Mario Götze.'],
+ ['¿Cuánto ganó España a Países Bajos en la final del Mundial 2010?',['2-0','1-0','2-1','0-0'],1,'España ganó 1-0 en la prórroga gracias a Andrés Iniesta.'],
+ ['¿Qué marcador registró el 7-1 de Alemania ante Brasil?',['6-1','7-1','5-1','7-2'],1,'Alemania venció 7-1 a Brasil en semifinales de 2014.'],
+ ['¿Cómo quedó la remontada del Barcelona ante PSG en 2017?',['5-1','6-1','4-0','6-0'],1,'Barcelona ganó 6-1 la vuelta y avanzó 6-5 en el global.'],
+ ['¿Cómo terminó la final de Champions 2019?',['1-0','2-0','2-1','3-1'],1,'Liverpool derrotó 2-0 al Tottenham.'],
+ ['¿Qué resultado tuvo la final de Champions 2023?',['2-0','1-0','2-1','0-0'],1,'Manchester City venció 1-0 al Inter con gol de Rodri.'],
+ ['¿Cómo quedó la final de Champions 2024?',['1-0','2-0','3-1','2-1'],1,'Real Madrid venció 2-0 al Borussia Dortmund.'],
+ ['¿Qué marcador tuvo la final de Champions 2021?',['1-0','2-0','2-1','1-1'],0,'Chelsea ganó 1-0 al Manchester City.'],
+ ['¿Cómo terminó la final de Champions 2020?',['2-1','1-0','0-0','3-1'],1,'Bayern Múnich venció 1-0 al PSG.'],
+ ['¿Cuál fue el marcador de la final de Champions 2012 antes de los penales?',['2-1','1-1','0-0','3-3'],1,'Chelsea y Bayern empataron 1-1; Chelsea ganó la tanda.'],
+ ['¿Cómo quedó la final de Champions 2005 en tiempo extra?',['3-3','2-2','3-2','4-3'],0,'Liverpool y Milan empataron 3-3; Liverpool ganó en penales.'],
+ ['¿Qué resultado tuvo la final de Champions 1999?',['1-0','2-1','2-0','3-2'],1,'Manchester United remontó y venció 2-1 al Bayern.'],
+ ['¿Cómo quedó la final del Mundial femenino 2023?',['1-0','2-1','3-1','0-0'],0,'España venció 1-0 a Inglaterra.']
+],
+medio:[
+ ['¿Con qué marcador venció Inter al Bayern en la final de Champions 2010?',['1-0','2-0','2-1','3-1'],1,'Diego Milito marcó los dos goles del triunfo 2-0.'],
+ ['¿Cómo terminó la final de Champions 2013 entre Bayern y Dortmund?',['1-0','2-1','3-2','2-0'],1,'Bayern ganó 2-1 con gol de Arjen Robben al final.'],
+ ['¿Qué resultado tuvo la final de Champions 2014 entre Real Madrid y Atlético?',['3-1','4-1','2-0','1-0'],1,'Real Madrid ganó 4-1 en la prórroga.'],
+ ['¿Cómo terminó la final de Champions 2015?',['2-1','3-1','3-0','1-0'],1,'Barcelona derrotó 3-1 a Juventus.'],
+ ['¿Cuál fue el marcador de la final de Champions 2016 antes de los penales?',['1-0','2-1','1-1','0-0'],2,'Real Madrid y Atlético empataron 1-1; el Madrid ganó en penales.'],
+ ['¿Qué resultado registró la final de Champions 2017?',['3-1','4-1','2-0','1-1'],1,'Real Madrid venció 4-1 a Juventus.'],
+ ['¿Cómo terminó la final de Champions 2018?',['2-1','3-1','4-1','3-0'],1,'Real Madrid venció 3-1 al Liverpool.'],
+ ['¿Qué marcador tuvo la final de Champions 2009?',['2-0','1-0','3-1','2-1'],0,'Barcelona venció 2-0 al Manchester United.'],
+ ['¿Cómo quedó la final de Champions 2011?',['2-0','3-1','3-2','1-0'],1,'Barcelona ganó 3-1 ante Manchester United.'],
+ ['¿Cuál fue el marcador de la final de Champions 2007?',['2-1','1-0','2-0','3-1'],0,'Milan derrotó 2-1 al Liverpool.'],
+ ['¿Cómo terminó la final de Champions 2006?',['1-0','2-1','2-0','3-1'],1,'Barcelona remontó y venció 2-1 al Arsenal.'],
+ ['¿Qué resultado tuvo la final del Mundial 2006 tras 120 minutos?',['1-0','2-1','1-1','0-0'],2,'Italia y Francia empataron 1-1; Italia ganó en penales.'],
+ ['¿Cómo terminó la final del Mundial 2002?',['1-0','2-0','2-1','3-0'],1,'Brasil venció 2-0 a Alemania con dos goles de Ronaldo.'],
+ ['¿Qué marcador tuvo la final del Mundial 1998?',['2-0','3-0','3-1','1-0'],1,'Francia derrotó 3-0 a Brasil.'],
+ ['¿Cómo quedó la final de la Euro 2016?',['1-0','2-0','2-1','1-1'],0,'Portugal venció 1-0 a Francia en la prórroga.']
+],
+dificil:[
+ ['¿Cuál fue el marcador de la final del Mundial 1970?',['3-1','4-1','2-0','4-2'],1,'Brasil derrotó 4-1 a Italia en Ciudad de México.'],
+ ['¿Cómo terminó la final del Mundial 1974?',['1-0','2-1','3-1','2-2'],1,'Alemania Federal venció 2-1 a Países Bajos.'],
+ ['¿Qué resultado tuvo la final del Mundial 1978?',['2-1','3-1','1-0','2-0'],1,'Argentina ganó 3-1 a Países Bajos en la prórroga.'],
+ ['¿Cuál fue el marcador de la final del Mundial 1982?',['2-0','3-1','3-2','1-0'],1,'Italia venció 3-1 a Alemania Federal.'],
+ ['¿Cómo terminó la final del Mundial 1986?',['2-1','3-2','1-0','3-1'],1,'Argentina superó 3-2 a Alemania Federal.'],
+ ['¿Qué marcador tuvo la final del Mundial 1990?',['1-0','2-0','2-1','0-0'],0,'Alemania Federal ganó 1-0 con un penal de Andreas Brehme.'],
+ ['¿Cómo terminó la final del Mundial 1994 antes de los penales?',['1-0','2-1','0-0','1-1'],2,'Brasil e Italia empataron sin goles; Brasil ganó la tanda.'],
+ ['¿Qué resultado tuvo la final de Champions 2004?',['2-0','3-0','3-1','1-0'],1,'Porto venció 3-0 al Mónaco.'],
+ ['¿Cómo quedó la final de Champions 2008 tras el tiempo extra?',['1-1','2-1','0-0','2-2'],0,'Manchester United y Chelsea empataron 1-1; United ganó en penales.'],
+ ['¿Cuál fue el marcador de la final de Champions 2013?',['1-0','2-1','3-1','2-0'],1,'Bayern venció 2-1 al Borussia Dortmund.'],
+ ['¿Cómo terminó la final de Champions 2022?',['1-0','2-0','2-1','3-1'],0,'Real Madrid derrotó 1-0 al Liverpool.'],
+ ['¿Qué marcador registró la final de la Copa América 2021?',['1-0','2-0','2-1','0-0'],0,'Argentina venció 1-0 a Brasil con gol de Ángel Di María.'],
+ ['¿Cómo terminó la final de la Euro 2004?',['1-0','2-1','2-0','0-0'],0,'Grecia sorprendió al vencer 1-0 a Portugal.'],
+ ['¿Qué resultado tuvo la final de la Euro 2008?',['1-0','2-0','2-1','3-1'],0,'España venció 1-0 a Alemania con gol de Fernando Torres.'],
+ ['¿Cómo quedó la final de la Copa América 2015?',['0-0','1-0','2-1','1-1'],0,'Chile y Argentina empataron sin goles; Chile ganó en penales.']
+]
+};
+
 const fifaYears=['FIFA 15','FIFA 16','FIFA 17','FIFA 18','FIFA 19','FIFA 20','FIFA 21','FIFA 22','FIFA 23','FC 24','FC 25','FC 26'];
 function update(){ $('total').textContent=points;localStorage.mgPts=points; }
 function award(n){points+=n;update();}
@@ -220,7 +274,7 @@ function showRecords(){open(header('🏆 TUS RÉCORDS','Tu progreso en MG GAMES'
 function start(id){current=id;const g=games.find(x=>x[0]===id);if(!g)return;open(header(g[1]+' '+g[2],g[3])+'<div class="box"><h3>¿Cómo se juega?</h3><p class="muted">'+description(id)+'</p><h3>Comodines · 6 por partida</h3><p class="muted">💡 Pista: ofrece una ayuda sin revelar la respuesta · ✂️ 50/50: elimina dos opciones · 🖼️ Imagen extra: muestra una imagen relacionada. Cada tipo se puede usar dos veces.</p><h3>Elige dificultad</h3><div class="levels"><button class="level selected" onclick="chooseLevel(\'facil\',this)">Fácil</button><button class="level" onclick="chooseLevel(\'medio\',this)">Medio</button><button class="level" onclick="chooseLevel(\'dificil\',this)">Difícil</button></div><button class="primary" onclick="begin()">JUGAR AHORA ⚽</button></div>');}
 function description(id){return ({trivia:'Responde preguntas de fútbol sobre clubes, selecciones, jugadores y torneos.',marker:'Responde sobre partidos: año, marcador, goleadores, estadio y competición. Algunas preguntas son de memoria futbolera.',fifa:'Pon a prueba tu memoria de FIFA 15 a FC 26: ediciones, portadas, modos y cartas especiales.',grid:'Completa las nueve casillas. Cada casilla cruza dos clubes: escribe un jugador que haya pertenecido a ambos. No repitas jugadores en la misma cuadrícula.',clubs:'Observa los escudos y la trayectoria de clubes del jugador y elige su nombre.',guess:'Lee pistas progresivas e identifica al futbolista antes de revelar todas.',nationality:'Observa las 11 banderas distribuidas en la formación del equipo. Adivina el club; en difícil recibirás pistas históricas y de futbolistas reconocidos.'})[id]||'Completa el reto y suma puntos.';}
 function chooseLevel(l,b){level=l;document.querySelectorAll('.level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}
-function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();let bank=current==='fifa'?fifaPools[level]:current==='marker'?pools[level].concat(markerExtra):pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
+function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();let bank=current==='fifa'?fifaPools[level]:current==='marker'?markerPools[level]:pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
 function askQuestions(bank){if(index>=bank.length){award(score*10);open(header('¡RONDA TERMINADA!','Dificultad '+level)+'<div class="box big">🏆<h2>'+score+'/15</h2><p>'+score*10+' puntos</p><button class="primary" onclick="start(current)">Volver a jugar</button></div>');return;}const q=bank[index];window.activeBank=bank;window.activeQuestion=q;open(header('Pregunta '+(index+1)+' de '+bank.length+' · '+level,'Comodines: 2 pistas · 2 imágenes · 2 ayudas 50/50')+'<div class="box"><div class="bar"><span>⚽ '+(current==='fifa'?'QUÉ TANTO SABES DE FIFA':current==='marker'?'¿RECUERDAS EL MARCADOR?':'TRIVIA FUTBOLERA')+'</span><span>⭐ '+score+' correctas</span></div><h3 class="question-title">'+q[0]+'</h3><div class="options">'+q[1].map((o,i)=>'<button class="option" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="wildcards"><button onclick="wild(\'pista\')">💡 Pista ×2</button><button onclick="wild(\'50/50\')">✂️ 50/50 ×2</button><button onclick="wild(\'imagen\')">🖼️ Imagen extra ×2</button></div><div id="hint" class="hint-panel" aria-live="polite"></div><div id="feedback"></div></div>');}
 function questionHint(q){
  const t=(q[0]||'').toLowerCase();
