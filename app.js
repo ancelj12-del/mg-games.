@@ -8,7 +8,8 @@ const games=[
  ['marker','🏟️','¿Recuerdas el marcador?','Años, resultados, goleadores y partidos históricos.','quiz'],
  ['fifa','🎮','Qué tanto sabes de FIFA','De FIFA 15 a EA SPORTS FC 26: cartas, TOTY y modos.','quiz'],
  ['grid','🔲','Football Grid','Completa la cuadrícula con jugadores que compartieron clubes.','quiz'],
- ['nationality','🌍','Adivina el club por sus nacionalidades','Reconoce al equipo por las banderas de su once y su formación.','quiz']
+ ['nationality','🌍','Adivina el club por sus nacionalidades','Reconoce al equipo por las banderas de su once y su formación.','quiz'],
+ ['country','🗺️','Adivina el país por sus clubes','Descubre la nacionalidad usando únicamente escudos de clubes.','quiz']
 ];
 const players=[
  {name:'Lionel Messi',clubs:['Barcelona','PSG','Inter Miami'],clues:['Es argentino.','Ganó el Mundial de 2022.','Fue leyenda del Barcelona.'],image:'Lionel Messi 20180626.jpg'},
@@ -91,9 +92,32 @@ const originalHardClues={
 players.forEach(p=>{if(originalHardClues[p.name])p.hardClues=originalHardClues[p.name].filter(x=>!x.includes('No:'));});
 
 
-const clubIds={'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
+const clubIds={'Athletic Club':77,'Atlético de Madrid':78,'Atalanta':102,'Brighton':397,'Leicester City': 338,'Porto':503,'Benfica':1903,'Marseille':516,'Nottingham Forest':351,'Aston Villa':58,'Lille':521,'Barcelona':81,'Real Madrid':86,'Manchester City':65,'Manchester United':66,'Liverpool':64,'Arsenal':57,'Chelsea':61,'Juventus':109,'Inter':108,'Milan':98,'Bayern Múnich':5,'Bayern':5,'Paris Saint-Germain':524,'PSG':524,'Atlético de Madrid':78,'Sevilla':559,'Ajax':678,'Borussia Dortmund':4,'Napoli':113,'Roma':100,'Valencia':95,'Tottenham':73,'Everton':62,'Monaco':548,'Sporting CP':498,'Al Nassr':250,'Inter Miami':956,'Al-Hilal':605,'Santos':684,'Salzburg':1877,'Molde':591};
 function clubBadge(name){const id=clubIds[name];return id?'<img class="club-badge" src="https://crests.football-data.org/'+id+'.png" alt="'+name+'" title="'+name+'" onerror="this.replaceWith(document.createTextNode(\''+name+'\'))">':'<span class="club-chip">'+name+'</span>';}
 let usedClubPlayers=[];
+function relatedPlayerOptions(p){
+ const all=players.filter(x=>x!==p);
+ const shared=(x)=>p.clubs.filter(c=>x.clubs.includes(c));
+ const clubCounts=p.clubs.map(c=>({club:c,items:all.filter(x=>x.clubs.includes(c))})).sort((a,b)=>b.items.length-a.items.length);
+ let chosen=clubCounts.find(x=>x.items.length>=3);
+ let distractors=[];
+ if(chosen)distractors=chosen.items.sort(()=>Math.random()-.5).slice(0,3);
+ if(distractors.length<3){
+  const rest=all.filter(x=>!distractors.includes(x)).map(x=>({p:x,n:shared(x).length})).sort((a,b)=>b.n-a.n);
+  distractors.push(...rest.slice(0,3-distractors.length).map(x=>x.p));
+ }
+ return [p.name,...distractors.map(x=>x.name)].sort(()=>Math.random()-.5);
+}
+function specificPlayerClues(p,others=[]){
+ const source=(p.hardClues&&p.hardClues.length)?p.hardClues:p.clues;
+ const sharedClubs=p.clubs.filter(c=>others.some(n=>{const x=players.find(z=>z.name===n);return x&&x.clubs.includes(c);}));
+ const clubNames=[...new Set([...p.clubs,...sharedClubs])].sort((a,b)=>b.length-a.length);
+ return source.slice().sort((a,b)=>{
+  const score=t=>clubNames.reduce((n,c)=>n+(t.toLowerCase().includes(c.toLowerCase())?3:0),0)+(t.length<55?1:0);
+  return score(a)-score(b);
+ });
+}
+
 
 const pools={
  facil:[
@@ -284,9 +308,9 @@ function render(list=games){$('grid').innerHTML=list.map(g=>'<article class="car
 function filter(k,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');render(k==='all'?games:games.filter(g=>g[4]===k));}
 function showRecords(){open(header('🏆 TUS RÉCORDS','Tu progreso en MG GAMES')+'<div class="box big"><h3>'+points+' puntos</h3></div>');}
 function start(id){current=id;level='facil';if(id==='grid'){gridDeck=[];window.gridDeckLevel='facil';window.gridSeenBoards=[];}const g=games.find(x=>x[0]===id);if(!g)return;open(header(g[1]+' '+g[2],g[3])+'<div class="box"><h3>¿Cómo se juega?</h3><p class="muted">'+description(id)+'</p><h3>Comodines · 6 por partida</h3><p class="muted">💡 Pista: ofrece una ayuda sin revelar la respuesta · ✂️ 50/50: elimina dos opciones · 🖼️ Imagen extra: muestra una imagen relacionada. Cada tipo se puede usar dos veces.</p><h3>Elige dificultad</h3><div class="levels"><button class="level selected" onclick="chooseLevel(\'facil\',this)">Fácil</button><button class="level" onclick="chooseLevel(\'medio\',this)">Medio</button><button class="level" onclick="chooseLevel(\'dificil\',this)">Difícil</button></div><button class="primary" onclick="begin()">JUGAR AHORA ⚽</button></div>');}
-function description(id){return ({trivia:'Responde preguntas de fútbol sobre clubes, selecciones, jugadores y torneos.',marker:'Responde sobre partidos: año, marcador, goleadores, estadio y competición. Algunas preguntas son de memoria futbolera.',fifa:'Pon a prueba tu memoria de FIFA 15 a FC 26: ediciones, portadas, modos y cartas especiales.',grid:'Completa las nueve casillas. Cada casilla cruza dos clubes: escribe un jugador que haya pertenecido a ambos. No repitas jugadores en la misma cuadrícula.',clubs:'Observa los escudos y la trayectoria de clubes del jugador y elige su nombre.',guess:'Lee pistas progresivas e identifica al futbolista antes de revelar todas.',nationality:'Observa las 11 banderas distribuidas en la formación del equipo. Adivina el club; en difícil recibirás pistas históricas y de futbolistas reconocidos.'})[id]||'Completa el reto y suma puntos.';}
+function description(id){return ({trivia:'Responde preguntas de fútbol sobre clubes, selecciones, jugadores y torneos.',marker:'Responde sobre partidos: año, marcador, goleadores, estadio y competición. Algunas preguntas son de memoria futbolera.',fifa:'Pon a prueba tu memoria de FIFA 15 a FC 26: ediciones, portadas, modos y cartas especiales.',grid:'Completa las nueve casillas. Cada casilla cruza dos clubes: escribe un jugador que haya pertenecido a ambos. No repitas jugadores en la misma cuadrícula.',clubs:'Observa los escudos y la trayectoria de clubes del jugador y elige su nombre.',guess:'Lee pistas progresivas e identifica al futbolista antes de revelar todas.',nationality:'Observa las banderas de la plantilla y adivina el club.',country:'Observa únicamente los escudos de los clubes donde juegan los futbolistas y escribe el país que comparten.'})[id]||'Completa el reto y suma puntos.';}
 function chooseLevel(l,b){level=l;if(current==='grid'){gridDeck=[];window.gridDeckLevel=l;window.gridSeenBoards=[];}document.querySelectorAll('.level').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}
-function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();let bank=current==='fifa'?fifaPools[level]:current==='marker'?markerPools[level]:pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
+function begin(){index=0;score=0;wildcards={pista:2,'50/50':2,imagen:2};used=[];if(current==='grid')return footballGrid();if(current==='clubs')return clubs();if(current==='guess')return guess();if(current==='nationality')return nationalityGame();if(current==='country')return countryGame();let bank=current==='fifa'?fifaPools[level]:current==='marker'?markerPools[level]:pools[level];if(current==='trivia')bank=pools[level];bank=bank.slice().sort(()=>Math.random()-.5).slice(0,15);askQuestions(bank);}
 function askQuestions(bank){if(index>=bank.length){award(score*10);open(header('¡RONDA TERMINADA!','Dificultad '+level)+'<div class="box big">🏆<h2>'+score+'/15</h2><p>'+score*10+' puntos</p><button class="primary" onclick="start(current)">Volver a jugar</button></div>');return;}const q=bank[index];window.activeBank=bank;window.activeQuestion=q;open(header('Pregunta '+(index+1)+' de '+bank.length+' · '+level,'Comodines: pistas, imágenes y ayudas 50/50')+'<div class="box"><div class="bar"><span>⚽ '+(current==='fifa'?'QUÉ TANTO SABES DE FIFA':current==='marker'?'¿RECUERDAS EL MARCADOR?':'TRIVIA FUTBOLERA')+'</span><span>⭐ '+score+' correctas</span></div><h3 class="question-title">'+q[0]+'</h3><div class="wildcards"><button onclick="wild(\'pista\')">💡 Pista ×2</button><button onclick="wild(\'50/50\')">✂️ 50/50 ×2</button><button onclick="wild(\'imagen\')">🖼️ Imagen extra ×2</button></div><div id="hint" class="hint-panel" aria-live="polite"></div><div class="options">'+q[1].map((o,i)=>'<button class="option" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div id="feedback"></div></div>');}
 function questionHint(q){
  const t=(q[0]||'').toLowerCase();
@@ -338,8 +362,9 @@ function clubs(){
  if(usedClubPlayers.filter(n=>pool.some(p=>p.name===n)).length>=pool.length)usedClubPlayers=usedClubPlayers.filter(n=>!pool.some(p=>p.name===n));
  const available=pool.filter(p=>!usedClubPlayers.includes(p.name));
  const p=available[Math.floor(Math.random()*available.length)];usedClubPlayers.push(p.name);
- const opts=[p.name,...pool.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
- window.clubData={p,hints:0,images:0};const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
+ const opts=relatedPlayerOptions(p);
+ const clues=specificPlayerClues(p,opts.filter(n=>n!==p.name));
+ window.clubData={p,hints:0,images:0,clues};const trail=p.clubs.map((c,i)=>'<div class="club-logo-item">'+clubBadge(c)+'</div>'+(i<p.clubs.length-1?'<span class="club-arrow">➜</span>':'')).join('');
  open(header('🧩 ADIVINA POR SUS CLUBES','Ronda '+usedClubPlayers.length+' · Sigue su trayectoria y distingue jugadores con carreras parecidas.')+'<div class="box"><div class="club-logos club-timeline">'+trail+'</div><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel" aria-live="polite"></div><div class="options">'+opts.map(n=>'<button class="option player-mode-option club-answer" data-name="'+n+'" onclick="clubAnswer(\''+n+'\',\''+p.name+'\',\''+p.image+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
 }
 function clubAnswer(n,c,photo){document.querySelectorAll('.club-answer').forEach(b=>{b.disabled=true;if(b.dataset.name===c)b.classList.add('correct-answer');else if(b.dataset.name===n)b.classList.add('wrong-answer');});if(n===c){award(15);playGameSound('correct');$('feedback').innerHTML='<p class="success-feedback">¡Correcto! +15 puntos</p>';}else{playGameSound('wrong');$('feedback').innerHTML='<p class="error-feedback">Incorrecto. La respuesta era '+c+'</p>';}$('reveal').innerHTML='<img class="answer-image" src="'+img(photo)+'" alt="'+c+'"><button class="primary" onclick="clubs()">Otro jugador</button>';}
@@ -348,10 +373,8 @@ function guess(){
  if(used.filter(n=>pool.some(p=>p.name===n)).length>=pool.length)used=used.filter(n=>!pool.some(p=>p.name===n));
  const available=pool.filter(p=>!used.includes(p.name));
  const p=available[Math.floor(Math.random()*available.length)];used.push(p.name);const i=0;
- // Pistas biográficas específicas en todas las dificultades; evita abrir con nacionalidad o posición genérica.
- let clues=(p.hardClues&&p.hardClues.length>=3)?p.hardClues.slice():p.clues.slice();
- if(clues.length<3)clues=[...clues,'Su trayectoria incluye '+p.clubs.join(', ')+'.'];
- const opts=[p.name,...pool.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.name)].sort(()=>Math.random()-.5);
+ const opts=relatedPlayerOptions(p);
+ const clues=specificPlayerClues(p,opts.filter(n=>n!==p.name));
  window.guessData={p,i,clues,images:0};
  open(header('🕵️ ADIVINA AL JUGADOR','Dificultad '+level+' · Pistas progresivas sobre su carrera.')+'<div class="box"><p id="clue" class="player-clue">'+clues[0]+'</p><div class="clue-progress">Pista 1 de '+clues.length+'</div><button class="secondary" onclick="nextHint()">➡️ Siguiente pista</button><div class="wildcards"><button id="pm-pista" onclick="playerWild(\'pista\')">💡 Pista ×'+wildcards.pista+'</button><button id="pm-half" onclick="playerWild(\'50/50\')">✂️ 50/50 ×'+wildcards['50/50']+'</button><button id="pm-image" onclick="playerWild(\'imagen\')">🖼️ Imagen ×'+wildcards.imagen+'</button></div><div id="playerHint" class="hint-panel" aria-live="polite"></div><div class="options">'+opts.map(n=>'<button class="option player-mode-option guess-answer" data-name="'+n+'" onclick="guessAnswer(\''+n+'\')">'+n+'</button>').join('')+'</div><div id="feedback"></div><div id="reveal"></div></div>');
 }
@@ -366,7 +389,7 @@ function playerWild(type){
  const st=current==='guess'?window.guessData:window.clubData,p=st.p;
  if(type==='pista'){
   if(current==='guess'){nextHint();hint.innerHTML='<strong>💡 PISTA EXTRA</strong><p>'+st.clues[st.i]+'</p>';}
-  else{const clue=p.clues[Math.min(st.hints,p.clues.length-1)];st.hints++;hint.innerHTML='<strong>💡 PISTA EXTRA</strong><p>'+clue+'</p>';}
+  else{const clue=(st.clues||specificPlayerClues(p))[Math.min(st.hints,(st.clues||specificPlayerClues(p)).length-1)];st.hints++;hint.innerHTML='<strong>💡 PISTA EXTRA</strong><p>'+clue+'</p>';}
  }else if(type==='50/50'){
   const bs=[...document.querySelectorAll('.player-mode-option')],wrong=bs.filter(x=>x.dataset.name!==p.name&&!x.disabled).sort(()=>Math.random()-.5).slice(0,2);
   wrong.forEach(x=>{x.disabled=true;x.classList.add('eliminated');});
@@ -473,8 +496,85 @@ grids.push(
 );
 
 function gridKey(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
-function gridSurname(value){const parts=(value||'').trim().split(/\\s+/);return gridKey(parts[parts.length-1]||'');}
+function gridSurname(value){const parts=(value||'').trim().split(/\s+/);return gridKey(parts[parts.length-1]||'');}
 function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];}
+
+
+const countryRounds=[
+ {level:'facil',country:'España',clubs:['Athletic Club','Paris Saint-Germain','Manchester City']},
+ {level:'facil',country:'Portugal',clubs:['Manchester United','Manchester City','Al Nassr']},
+ {level:'facil',country:'Argentina',clubs:['Inter Miami','Atlético de Madrid','Roma']},
+ {level:'facil',country:'Brasil',clubs:['Real Madrid','Barcelona','Manchester United']},
+ {level:'facil',country:'Francia',clubs:['Real Madrid','Atlético de Madrid','Milan']},
+ {level:'facil',country:'Inglaterra',clubs:['Bayern Múnich','Arsenal','Manchester City']},
+ {level:'facil',country:'Noruega',clubs:['Manchester City','Arsenal','Borussia Dortmund']},
+ {level:'facil',country:'Alemania',clubs:['Barcelona','Bayern Múnich','Arsenal']},
+ {level:'facil',country:'Países Bajos',clubs:['Liverpool','Bayern Múnich','Barcelona']},
+ {level:'facil',country:'Croacia',clubs:['Real Madrid','Inter','Tottenham']},
+ {level:'facil',country:'Uruguay',clubs:['Liverpool','Barcelona','Paris Saint-Germain']},
+ {level:'facil',country:'Senegal',clubs:['Bayern Múnich','Liverpool','Al Nassr']},
+ {level:'facil',country:'Egipto',clubs:['Liverpool','Roma','Chelsea']},
+ {level:'facil',country:'Bélgica',clubs:['Chelsea','Manchester City','Real Madrid']},
+ {level:'facil',country:'Corea del Sur',clubs:['Tottenham','Bayern Múnich','Paris Saint-Germain']},
+ {level:'medio',country:'Italia',clubs:['Juventus','Milan','Paris Saint-Germain']},
+ {level:'medio',country:'Costa de Marfil',clubs:['Chelsea','Manchester City','Barcelona']},
+ {level:'medio',country:'Marruecos',clubs:['Paris Saint-Germain','Real Madrid','Ajax']},
+ {level:'medio',country:'Japón',clubs:['Arsenal','Liverpool','Borussia Dortmund']},
+ {level:'medio',country:'Estados Unidos',clubs:['Inter Miami','Milan','Juventus']},
+ {level:'medio',country:'Canadá',clubs:['Bayern Múnich','Inter','Lille']},
+ {level:'medio',country:'Serbia',clubs:['Juventus','Milan','Ajax']},
+ {level:'medio',country:'Suiza',clubs:['Inter','Borussia Dortmund','Arsenal']},
+ {level:'medio',country:'Polonia',clubs:['Barcelona','Bayern Múnich','Juventus']},
+ {level:'medio',country:'Dinamarca',clubs:['Manchester United','Tottenham','Barcelona']},
+ {level:'medio',country:'Austria',clubs:['Bayern Múnich','Real Madrid','Borussia Dortmund']},
+ {level:'medio',country:'Ghana',clubs:['Barcelona','Arsenal','Chelsea']},
+ {level:'medio',country:'Camerún',clubs:['Manchester United','Inter','Napoli']},
+ {level:'medio',country:'Argelia',clubs:['Manchester City','Milan','Roma']},
+ {level:'medio',country:'Colombia',clubs:['Liverpool','Juventus','Porto']},
+ {level:'dificil',country:'Georgia',clubs:['Napoli','Paris Saint-Germain','Bayern Múnich']},
+ {level:'dificil',country:'Ucrania',clubs:['Real Madrid','Chelsea','Arsenal']},
+ {level:'dificil',country:'Ecuador',clubs:['Chelsea','Brighton','Paris Saint-Germain']},
+ {level:'dificil',country:'Nigeria',clubs:['Atalanta','Napoli','Leicester City']},
+ {level:'dificil',country:'Costa Rica',clubs:['Real Madrid','Paris Saint-Germain','Nottingham Forest']},
+ {level:'dificil',country:'Japón',clubs:['Liverpool','Arsenal','Monaco']},
+ {level:'dificil',country:'Australia',clubs:['Tottenham','Roma','Manchester City']},
+ {level:'dificil',country:'Chile',clubs:['Inter','Barcelona','Arsenal']},
+ {level:'dificil',country:'Paraguay',clubs:['Roma','Milan','Benfica']},
+ {level:'dificil',country:'Turquía',clubs:['Inter','Real Madrid','Juventus']},
+ {level:'dificil',country:'Mali',clubs:['Tottenham','Salzburg','Sevilla']},
+ {level:'dificil',country:'RD del Congo',clubs:['Manchester United','Marseille','Everton']},
+ {level:'dificil',country:'Irán',clubs:['Porto','Roma','Inter']},
+ {level:'dificil',country:'Jamaica',clubs:['Chelsea','Leicester City','Aston Villa']},
+ {level:'dificil',country:'Gales',clubs:['Real Madrid','Tottenham','Bayern Múnich']}
+];
+const countryAliases={'espana':'España','holanda':'Países Bajos','estados unidos':'Estados Unidos','usa':'Estados Unidos','corea':'Corea del Sur','republica democratica del congo':'RD del Congo','rd congo':'RD del Congo'};
+let usedCountryRounds=[];
+function countryBadge(name){
+ const id=clubIds[name];
+ if(!id)return '<span class="country-crest-fallback">⚽</span>';
+ return '<img class="country-crest" src="https://crests.football-data.org/'+id+'.png" alt="" aria-hidden="true">';
+}
+function countryGame(){
+ const pool=countryRounds.filter(x=>x.level===level);
+ let available=pool.filter(x=>!usedCountryRounds.includes(x.country+'|'+x.clubs.join('|')));
+ if(!available.length){usedCountryRounds=usedCountryRounds.filter(k=>!pool.some(x=>k===x.country+'|'+x.clubs.join('|')));available=pool;}
+ const round=available[Math.floor(Math.random()*available.length)];
+ usedCountryRounds.push(round.country+'|'+round.clubs.join('|'));
+ window.countryState={round,answered:false};
+ open(header('🗺️ ADIVINA EL PAÍS','Observa los escudos. Cada uno representa a un futbolista de esa nacionalidad.')+
+ '<div class="box country-box"><div class="country-crests">'+round.clubs.map(c=>'<div class="country-crest-tile">'+countryBadge(c)+'</div>').join('')+'</div><div class="country-entry"><label for="countryGuess">¿Qué país comparten?</label><input id="countryGuess" type="text" autocomplete="off" placeholder="Escribe el país" onkeydown="if(event.key===\'Enter\')countrySubmit()"><button class="primary" onclick="countrySubmit()">COMPROBAR</button></div><div id="countryFeedback"></div></div>');
+}
+function countrySubmit(){
+ const st=window.countryState,input=$('countryGuess');if(!st||!input||st.answered)return;
+ const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'').trim();
+ const value=norm(input.value),answer=norm(st.round.country),alias=norm(countryAliases[value]||'');
+ if(!value){$('countryFeedback').innerHTML='<p class="error-feedback">Escribe un país.</p>';return;}
+ st.answered=true;input.disabled=true;
+ const ok=value===answer||norm(countryAliases[input.value.trim().toLowerCase()]||'')===answer;
+ if(ok){award(level==='dificil'?30:level==='medio'?20:10);playGameSound('correct');$('countryFeedback').innerHTML='<p class="success-feedback">¡Correcto! Era '+st.round.country+'.</p>';}
+ else{playGameSound('wrong');$('countryFeedback').innerHTML='<p class="error-feedback">Incorrecto. Era '+st.round.country+'.</p>';}
+ $('countryFeedback').innerHTML+='<button class="primary" onclick="countryGame()">SIGUIENTE PAÍS →</button>';
+}
 
 const nationalityTeams=[
  {name:'Arsenal',league:'Premier League',level:'facil',formation:'4-3-3',rows:[["🇫🇷"],["🇳🇱","🇦🇷","🇳🇬","🇯🇵"],["🇸🇪","🇨🇲","🇧🇷"],["🇪🇸","🇮🇪","🇨🇮"]],hints:["Su liga es Premier League.","Su nombre es 7 caracteres contando espacios."],aliases:[]},
