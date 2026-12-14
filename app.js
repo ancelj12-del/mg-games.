@@ -523,7 +523,30 @@ function gridCheck(){
  $('gridProgress').textContent=Object.keys(gridDone).length+'/9';$('gridFeedback').innerHTML='<p class="success-feedback">¡Correcto! +10 puntos.</p>';
  if(Object.keys(gridDone).length===9){award(90);$('gridInputArea').innerHTML='<button class="primary" onclick="footballGrid()">OTRA CUADRÍCULA</button>';}
 }
-function nationalityGame(){askQuestions((pools[level]||pools.facil).slice(0,15));}
+
+const nationalityPools={
+facil:[
+['¿Qué club se relaciona con futbolistas de España, Argentina, Brasil y Uruguay?',['Barcelona','Bayern Múnich','Chelsea','Inter'],0,'Barcelona ha contado con figuras de esas cuatro nacionalidades.'],
+['¿Qué club inglés ha reunido referentes de Inglaterra, Francia, Costa de Marfil y España?',['Arsenal','Juventus','Ajax','Boca Juniors'],0,'Arsenal ha tenido futbolistas de esos países.'],
+['¿Qué club alemán ha contado con jugadores de Alemania, Francia, Países Bajos y Polonia?',['Bayern Múnich','Sevilla','Porto','Napoli'],0,'Bayern ha reunido figuras de esas nacionalidades.'],
+['¿Qué club italiano ha contado con jugadores de Argentina, Brasil, Países Bajos y Serbia?',['Inter','Liverpool','Tottenham','Monaco'],0,'Inter ha reunido futbolistas de esos países.'],
+['¿Qué club español ha tenido figuras de España, Francia, Brasil y Croacia?',['Real Madrid','Everton','Lyon','Celtic'],0,'Real Madrid ha tenido jugadores de esas nacionalidades.']
+],
+medio:[
+['¿Qué club ha reunido futbolistas de Portugal, Bélgica, Noruega, Inglaterra y Brasil?',['Manchester City','Milan','Valencia','Feyenoord'],0,'Manchester City ha tenido figuras de esos países.'],
+['¿Qué club francés ha contado con estrellas de Francia, Brasil, Argentina, Portugal y Marruecos?',['Paris Saint-Germain','Atalanta','Leicester','PSV'],0,'PSG ha reunido futbolistas de esas nacionalidades.'],
+['¿Qué club neerlandés ha contado con jugadores neerlandeses, daneses, marfileños y brasileños?',['Ajax','Roma','West Ham','Lazio'],0,'Ajax ha tenido plantillas internacionales.'],
+['¿Qué club inglés ha contado con figuras de Egipto, Senegal, Países Bajos, Brasil y Escocia?',['Liverpool','Newcastle','Burnley','Fulham'],0,'Liverpool ha reunido referentes de esos países.'],
+['¿Qué club italiano ha tenido futbolistas de Italia, Francia, Suecia, Croacia y Argentina?',['Milan','Wolves','Getafe','Sporting CP'],0,'Milan ha contado con estrellas de esas nacionalidades.']
+],
+dificil:[
+['¿Qué club ha contado con figuras de Uruguay, Croacia, Alemania, Brasil y Gales?',['Real Madrid','Arsenal','Napoli','Benfica'],0,'Piensa en los ciclos recientes de estrellas del Real Madrid.'],
+['¿Qué club ha tenido referentes de Senegal, Egipto, Guinea, Japón y Países Bajos?',['Liverpool','Atlético de Madrid','Lazio','Fenerbahçe'],0,'Su plantilla reciente reunió jugadores de esos países.'],
+['¿Qué club londinense ha contado con futbolistas de Costa de Marfil, Camerún, Ghana, Nigeria y Marruecos?',['Chelsea','Barcelona','Dortmund','Roma'],0,'Chelsea ha tenido una amplia presencia africana.'],
+['¿Qué club italiano ha reunido figuras de Argentina, Chile, Colombia, Uruguay y Brasil?',['Inter','Bayern Múnich','Tottenham','Leverkusen'],0,'Inter ha tenido históricamente muchos sudamericanos.'],
+['¿Qué club portugués ha reunido jugadores de Portugal, Argentina, Brasil, Serbia y Uruguay?',['Benfica','Chelsea','Lyon','Manchester United'],0,'Benfica ha contado con futbolistas de esos países.']
+]};
+function nationalityGame(){askQuestions((nationalityPools[level]||nationalityPools.facil).slice().sort(()=>Math.random()-.5));}
 const ligaMXChampions=[
 ['Clausura 2015','Santos Laguna','Querétaro'],['Apertura 2015','Tigres','Pumas'],['Clausura 2016','Pachuca','Monterrey'],['Apertura 2016','Tigres','América'],['Clausura 2017','Guadalajara','Tigres'],['Apertura 2017','Tigres','Monterrey'],['Clausura 2018','Santos Laguna','Toluca'],['Apertura 2018','América','Cruz Azul'],['Clausura 2019','Tigres','León'],['Apertura 2019','Monterrey','América'],['Clausura 2020','Sin campeón','Cancelado'],['Guard1anes 2020','León','Pumas'],['Guard1anes 2021','Cruz Azul','Santos Laguna'],['Apertura 2021','Atlas','León'],['Clausura 2022','Atlas','Pachuca'],['Apertura 2022','Pachuca','Toluca'],['Clausura 2023','Tigres','Guadalajara'],['Apertura 2023','América','Tigres'],['Clausura 2024','América','Cruz Azul'],['Apertura 2024','América','Monterrey'],['Clausura 2025','Toluca','América'],['Apertura 2025','Toluca','Tigres'],['Clausura 2026','Cruz Azul','Pumas'],['Apertura 2026','Cruz Azul','Chivas']
 ];
@@ -533,8 +556,8 @@ function ligaMXMenu(){
 function ligaMXChampionsMenu(){open(header('CAMINO DEL CAMPEÓN','Selecciona el torneo.')+'<div class="box">'+ligaMXChampions.filter(x=>x[1]!=='Sin campeón').map(x=>'<button class="secondary" style="margin:4px" onclick="ligaMXShowRoute(\''+x[0]+'\')">'+x[0]+' · '+x[1]+'</button>').join('')+'<button class="ghost" onclick="ligaMXMenu()">VOLVER</button></div>');}
 const ligaMXRoutes={
 'Apertura 2024':[['Cuartos','América 2-0 Toluca y 2-0 · global 4-0'],['Semifinal','América 0-0 Cruz Azul y 4-3 · global 4-3'],['Final','América 2-1 Monterrey y 1-1 · global 3-2']],
-'Clausura 2025':[['Cuartos','Toluca 2-1 Monterrey y 1-2 · global 4-4; avanzó Toluca por posición'],['Semifinal','Toluca 1-1 Tigres y 3-0 · global 4-1'],['Final','Toluca 0-0 América y 2-0 · global 2-0']],
-'Apertura 2025':[['Cuartos','Toluca 2-1 FC Juárez y 0-0 · global 2-1'],['Semifinal','Toluca 0-1 Monterrey y 3-2 · global 3-3; avanzó Toluca por posición'],['Final','Toluca 1-0 Tigres y 1-2 en penales · global 2-2']],
+'Clausura 2025':[['Cuartos','Monterrey 3-2 Toluca y Toluca 2-1 Monterrey · global 4-4; avanzó Toluca por posición'],['Semifinal','Toluca 1-1 Tigres y 3-0 · global 4-1'],['Final','Toluca 0-0 América y 2-0 · global 2-0']],
+'Apertura 2025':[['Cuartos','FC Juárez 1-2 Toluca y Toluca 0-0 FC Juárez · global 2-1'],['Semifinal','Toluca 0-1 Monterrey y 3-2 · global 3-3; avanzó Toluca por posición'],['Final','Tigres 1-0 Toluca y Toluca 2-1 Tigres · global 2-2; Toluca ganó 9-8 en penales']],
 'Apertura 2026':[['Final ida','Cruz Azul 2-1 Chivas'],['Final vuelta','Chivas 2-1 Cruz Azul · global 3-3; Cruz Azul ganó 5-4 en penales']]
 };
 function ligaMXShowRoute(t){const x=ligaMXChampions.find(a=>a[0]===t),r=ligaMXRoutes[t];const body=r?r.map(a=>'<div class="option" style="padding:12px;margin:8px 0"><b>'+a[0]+'</b><p>'+a[1]+'</p></div>').join(''):'<p class="muted">Campeón y subcampeón confirmados. El desglose completo de partidos por ronda de esta edición todavía no está cargado; no mostraré marcadores inventados.</p>';open(header('CAMINO DEL CAMPEÓN · '+t,'Campeón: '+x[1]+' · Subcampeón: '+x[2])+'<div class="box">'+body+'<button class="secondary" onclick="ligaMXChampionsMenu()">OTRO TORNEO</button><button class="ghost" onclick="ligaMXMenu()">MENÚ</button></div>');}
