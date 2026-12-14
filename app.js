@@ -505,7 +505,7 @@ function gridWords(value){return (value||'').normalize('NFD').replace(/[\u0300-\
 function footballGrid(){
  const choices=grids.filter(g=>(g.level||'facil')===level),g=choices[Math.floor(Math.random()*choices.length)];
  if(!g){open(header('Football Grid','No hay cuadrículas para esta dificultad.'));return;}
- window.activeGrid=g;window.gridDone={};window.gridUsed=[];
+ window.activeGrid=g;gridDone={};gridUsed=[];
  const cells=g.answers.map((a,i)=>'<button class="option" id="gridcell'+i+'" onclick="gridSelect('+i+')">'+g.left[Math.floor(i/3)]+' × '+g.top[i%3]+'</button>').join('');
  open(header('🔲 FOOTBALL GRID','Escribe un jugador que haya jugado en ambos clubes.')+'<div class="box"><div class="options">'+cells+'</div><div id="gridInputArea"></div><div id="gridFeedback"></div><p id="gridProgress">0/9</p></div>');
 }
