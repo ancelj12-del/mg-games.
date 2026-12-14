@@ -579,12 +579,12 @@ const ligaMXClues={
 'Clausura 2017':{q:'Delantero mexicano que jugó en Tigres y en el Olympiacos de Grecia; marcó en la final de vuelta.',a:'Alan Pulido'},
 'Apertura 2017':{q:'Delantero francés, exjugador del Olympique de Marsella, marcó en la final regia.',a:'André-Pierre Gignac'},
 'Clausura 2018':{q:'Delantero argentino que antes jugó en Veracruz; anotó en la final de ida.',a:'Julio Furch'},
-'Apertura 2018':{q:'Defensa mexicano surgido de Pachuca; marcó los dos goles de la final de vuelta.',a:'Edson Álvarez'},
+'Apertura 2018':{q:'Defensa mexicano, canterano del América; marcó los dos goles de la final de vuelta.',a:'Edson Álvarez'},
 'Clausura 2019':{q:'Delantero francés, exjugador del Olympique de Marsella, anotó el único gol de la final de ida.',a:'André-Pierre Gignac'},
 'Apertura 2019':{q:'Delantero argentino naturalizado mexicano, exjugador de River Plate, marcó en la final de ida.',a:'Rogelio Funes Mori'},
 'Guard1anes 2020':{q:'Delantero argentino apodado “El Puma”, exjugador del Toluca, anotó en la final de vuelta.',a:'Emmanuel Gigliotti'},
 'Guard1anes 2021':{q:'Delantero uruguayo que también jugó en Santos Laguna; anotó en la final de ida.',a:'Jonathan Rodríguez'},
-'Clausura 2022':{q:'Delantero argentino, exjugador de Santos Laguna y Veracruz, anotó de penal en la final de ida.',a:'Julio Furch'},
+'Clausura 2022':{q:'Delantero argentino, exjugador de Santos Laguna y Veracruz, anotó en la final de ida.',a:'Julio Furch'},
 'Apertura 2022':{q:'Delantero argentino que antes jugó en Atlético de San Luis y marcó en la final de ida.',a:'Nicolás Ibáñez'}
 };
 function ligaMXHintData(){return ligaMXCurrent&&(ligaMXCurrent.h||ligaMXClues[ligaMXCurrent.t]);}
